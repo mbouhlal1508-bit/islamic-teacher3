@@ -1,0 +1,2734 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نظام التشغيل المتكامل لمعلم التربية الإسلامية - Islamic Teacher OS (Qatar)</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    @font-face {
+      font-family: 'PlanFont';
+      src: local('Arial');
+      unicode-range: U+0030-0039;
+    }
+    @font-face {
+      font-family: 'PlanFont';
+      src: local('Tajawal'), local('Cairo');
+      unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: #F8F9FA;
+      color: #1a1a2e;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, h5, h6, .font-tajawal { font-family: 'Tajawal', sans-serif; }
+
+    .islamic-bg {
+      position: relative;
+    }
+    .islamic-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Cdefs%3E%3Cpattern id='geo' x='0' y='0' width='300' height='300' patternUnits='userSpaceOnUse'%3E%3Cpolygon points='150,20 180,120 280,150 180,180 150,280 120,180 20,150 120,120' fill='none' stroke='%238A1538' stroke-width='1.5' opacity='0.04'/%3E%3Cpolygon points='150,60 165,110 215,125 165,140 150,190 135,140 85,125 135,110' fill='none' stroke='%238A1538' stroke-width='1' opacity='0.03'/%3E%3Ccircle cx='150' cy='150' r='90' fill='none' stroke='%238A1538' stroke-width='0.5' opacity='0.03'/%3E%3Ccircle cx='150' cy='150' r='60' fill='none' stroke='%23005F73' stroke-width='0.5' opacity='0.03'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='300' height='300' fill='url(%23geo)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 300px 300px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .islamic-bg > * { position: relative; z-index: 1; }
+
+    /* Animate on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* Nav link active */
+    .nav-link.active {
+      background: #8A1538 !important;
+      color: white !important;
+    }
+
+    /* Hover lift */
+    .hover-lift {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hover-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(138,21,56,0.12);
+    }
+
+    /* Timer controls */
+    .timer-btn {
+      transition: all 0.2s ease;
+    }
+    .timer-btn:active { transform: scale(0.92); }
+    .timer-btn:hover:not(:disabled) { filter: brightness(1.1); }
+
+    /* Drag & drop */
+    .drop-zone.dragover {
+      border-color: #8A1538;
+      background: rgba(138,21,56,0.06);
+      transform: scale(1.01);
+    }
+
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #F1F1F1; }
+    ::-webkit-scrollbar-thumb { background: #8A1538; border-radius: 3px; }
+
+    /* Gauge animation */
+    .gauge-ring {
+      transition: stroke-dashoffset 1.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .gauge-ring-micro {
+      transition: stroke-dashoffset 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Tab content */
+    .tab-content {
+      display: none;
+      animation: fadeSlideIn 0.5s ease forwards;
+    }
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Pulse dot */
+    .pulse-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: inline-block;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.5); }
+      50% { box-shadow: 0 0 0 8px rgba(34,197,94,0); }
+    }
+
+    /* Timeline connector */
+    .timeline-line {
+      width: 2px;
+      background: linear-gradient(to bottom, #8A1538, #0A9396);
+    }
+
+    /* Gold shimmer on active item */
+    .timeline-item.active {
+      border-color: #EE9B00;
+      box-shadow: 0 0 20px rgba(238,155,0,0.15);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .nav-links { gap: 0.25rem; }
+      .nav-links a { font-size: 0.75rem; padding: 0.35rem 0.6rem; }
+    }
+    @media (max-width: 480px) {
+    }
+
+    /* Sticky control panel */
+    .sticky-panel {
+      position: sticky;
+      bottom: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      background: rgba(248,249,250,0.92);
+      border-top: 2px solid rgba(138,21,56,0.12);
+    }
+
+    /* Form focus styles */
+    .form-input:focus {
+      border-color: #8A1538;
+      box-shadow: 0 0 0 3px rgba(138,21,56,0.12);
+      outline: none;
+    }
+
+    /* File upload animation */
+    .upload-progress {
+      animation: progressFill 1.8s ease forwards;
+    }
+    @keyframes progressFill {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    /* Tag badges */
+    .tag { transition: all 0.2s ease; }
+    .tag:hover { transform: translateY(-1px) scale(1.03); }
+
+    /* Preview plan styling */
+    .plan-preview {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-right: 4px solid #8A1538;
+      font-family: 'PlanFont', sans-serif;
+    }
+    .plan-preview * { font-variant-numeric: lining-nums; font-family: 'PlanFont', sans-serif; }
+    .plan-preview .font-tajawal { font-family: 'PlanFont', 'Tajawal', sans-serif; }
+
+    /* ==================== TEACHING MODE STYLES ==================== */
+
+    /* Teaching mode layout */
+    .teaching-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 1.25rem;
+      min-height: 550px;
+    }
+    @media (max-width: 1023px) {
+      .teaching-layout {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+    }
+
+    /* Slide viewer */
+    .slide-viewer {
+      position: relative;
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+      overflow: hidden;
+      aspect-ratio: 16/9;
+      display: flex;
+      flex-direction: column;
+    }
+    .slide-content {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      overflow: hidden;
+      background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    }
+    .slide-content img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 0.5rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    /* Sample slide content */
+    .sample-slide {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      border-radius: 0.75rem;
+      position: relative;
+    }
+    .sample-slide .slide-number {
+      position: absolute;
+      bottom: 0.5rem;
+      left: 0.5rem;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.65rem;
+      color: #ccc;
+    }
+    .sample-slide.quran-slide {
+      background: linear-gradient(135deg, #1a3a2a 0%, #0d2818 100%);
+      color: #e8d5a3;
+    }
+    .sample-slide.quran-slide h2 {
+      color: #e8d5a3;
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+    .sample-slide.quran-slide .ayah {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #f5e6c8;
+      max-width: 90%;
+    }
+    .sample-slide.standard-slide h2 {
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 800;
+      color: #8A1538;
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+    .sample-slide.standard-slide p, .sample-slide.standard-slide li {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.85rem;
+      color: #4a4a5a;
+      line-height: 1.7;
+    }
+    .sample-slide.standard-slide ul {
+      text-align: right;
+      list-style: none;
+      padding: 0;
+    }
+    .sample-slide.standard-slide ul li::before {
+      content: "• ";
+      color: #8A1538;
+      font-weight: bold;
+    }
+    .sample-slide.activity-slide {
+      background: linear-gradient(135deg, #fff8e7 0%, #fffdf5 100%);
+      border: 2px dashed #EE9B00;
+    }
+    .sample-slide.activity-slide h2 {
+      color: #EE9B00;
+    }
+
+    /* Slide controls */
+    .slide-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 0.6rem 1rem;
+      background: #f8f9fa;
+      border-top: 1px solid #e5e7eb;
+    }
+    .slide-nav button {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.85rem;
+    }
+    .slide-nav button:hover { transform: scale(1.05); }
+    .slide-nav button:active { transform: scale(0.92); }
+    .slide-nav .nav-prev, .slide-nav .nav-next {
+      background: #8A1538;
+      color: white;
+    }
+    .slide-nav .nav-prev:hover, .slide-nav .nav-next:hover {
+      background: #6e112d;
+    }
+    .slide-nav .slide-counter {
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #555;
+      min-width: 60px;
+      text-align: center;
+    }
+
+    /* Right panel - Control Panel */
+    .control-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-height: calc(100vh - 140px);
+      overflow-y: auto;
+    }
+    .control-panel::-webkit-scrollbar { width: 3px; }
+    .control-panel::-webkit-scrollbar-thumb { background: #8A1538; border-radius: 3px; }
+
+    /* Phase timeline in control panel */
+    .phase-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.5rem 0.65rem;
+      border-radius: 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1.5px solid transparent;
+    }
+    .phase-item:hover {
+      background: rgba(138,21,56,0.04);
+    }
+    .phase-item.complete {
+      opacity: 0.65;
+    }
+    .phase-item.active {
+      background: rgba(238,155,0,0.08);
+      border-color: #EE9B00;
+      box-shadow: 0 0 12px rgba(238,155,0,0.1);
+    }
+    .phase-item.upcoming {
+      opacity: 0.5;
+    }
+    .phase-indicator {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.6rem;
+      color: white;
+      flex-shrink: 0;
+    }
+    .phase-item.complete .phase-indicator { background: #22c55e; }
+    .phase-item.active .phase-indicator { background: #EE9B00; }
+    .phase-item.upcoming .phase-indicator { background: #d1d5db; }
+
+    /* Timer in control panel */
+    .phase-timer {
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 800;
+      font-size: 2rem;
+      color: #8A1538;
+      direction: ltr;
+      text-align: center;
+      letter-spacing: 2px;
+    }
+    .phase-timer.warning {
+      color: #ef4444;
+      animation: timerPulse 0.5s ease infinite alternate;
+    }
+    @keyframes timerPulse {
+      from { opacity: 1; transform: scale(1); }
+      to { opacity: 0.7; transform: scale(1.03); }
+    }
+
+    /* Wheel animation */
+    .wheel-container {
+      position: relative;
+      width: 100%;
+      max-width: 200px;
+      margin: 0 auto;
+    }
+    .wheel-svg {
+      width: 100%;
+      height: auto;
+      transition: transform 2.5s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+    }
+    .wheel-svg.spinning {
+      animation: wheelSpin 2.5s cubic-bezier(0.17, 0.67, 0.12, 0.99) forwards;
+    }
+    @keyframes wheelSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(var(--spin-degrees, 1800deg)); }
+    }
+    .wheel-pointer {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 18px solid #8A1538;
+      z-index: 5;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    }
+
+    /* Board mode */
+    .board-mode .teaching-layout {
+      grid-template-columns: 1fr !important;
+    }
+    .board-mode .control-panel {
+      display: none !important;
+    }
+    .board-mode .slide-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(8px);
+    }
+    .board-mode .slide-nav .slide-counter { color: #fff; }
+    .board-mode .slide-nav button { background: rgba(255,255,255,0.2); color: white; }
+    .board-mode .slide-nav .nav-prev, .board-mode .slide-nav .nav-next { background: rgba(138,21,56,0.8); }
+    .board-mode .slide-viewer { aspect-ratio: auto; min-height: 100vh; border-radius: 0; }
+    .board-mode .slide-content { border-radius: 0; }
+
+    /* Quick question modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: white;
+      border-radius: 1.25rem;
+      padding: 2rem;
+      max-width: 440px;
+      width: 90%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+      animation: modalIn 0.3s ease;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.92) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .option-btn {
+      transition: all 0.2s ease;
+    }
+    .option-btn:hover { transform: translateX(-3px); }
+    .option-btn.selected {
+      background: #8A1538 !important;
+      color: white !important;
+      border-color: #8A1538 !important;
+    }
+
+    /* File upload for slides */
+    .slide-upload-zone {
+      border: 1.5px dashed #d1d5db;
+      border-radius: 0.75rem;
+      padding: 0.75rem;
+      text-align: center;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    .slide-upload-zone:hover {
+      border-color: #8A1538;
+      background: rgba(138,21,56,0.03);
+    }
+
+    /* Responsive phase timer */
+    @media (max-width: 1023px) {
+      .phase-timer { font-size: 1.6rem; }
+      .control-panel { max-height: none; }
+    }
+
+    /* Board mode toggle button animation */
+    .board-btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .board-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.1);
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+    }
+    .board-btn:hover::after { transform: translateX(0); }
+
+    /* Phase slide range badge */
+    .phase-range {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.6rem;
+      color: #999;
+      background: #f3f4f6;
+      padding: 0.15rem 0.45rem;
+      border-radius: 0.35rem;
+    }
+
+    /* Multi-select strategy picker */
+    .multi-select {
+      position: relative;
+    }
+    .multi-select-trigger {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: 100%;
+      min-height: 48px;
+      padding: 0.5rem 0.75rem;
+      background: rgba(249,250,251,0.5);
+      border: 1px solid #e5e7eb;
+      border-radius: 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .multi-select-trigger:hover {
+      border-color: #8A1538;
+    }
+    .multi-select-trigger:focus-within {
+      border-color: #8A1538;
+      box-shadow: 0 0 0 3px rgba(138,21,56,0.12);
+    }
+    .multi-select-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      flex: 1;
+    }
+    .multi-select-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: #8A1538;
+      color: white;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.7rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 0.375rem;
+      white-space: nowrap;
+      animation: tagIn 0.2s ease;
+    }
+    @keyframes tagIn {
+      from { opacity: 0; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .multi-select-tag button {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.7);
+      cursor: pointer;
+      font-size: 0.6rem;
+      padding: 0;
+      line-height: 1;
+      transition: color 0.15s ease;
+    }
+    .multi-select-tag button:hover { color: white; }
+    .multi-select-placeholder {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+    .multi-select-dropdown {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.75rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+      z-index: 50;
+      max-height: 240px;
+      overflow-y: auto;
+      animation: dropIn 0.2s ease;
+    }
+    @keyframes dropIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .multi-select-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.75rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.75rem;
+      color: #4b5563;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .multi-select-item:last-child { border-bottom: none; }
+    .multi-select-item:hover { background: rgba(138,21,56,0.04); }
+    .multi-select-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 0.25rem;
+      cursor: pointer;
+      position: relative;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .multi-select-item input[type="checkbox"]:checked {
+      background: #8A1538;
+      border-color: #8A1538;
+    }
+    .multi-select-item input[type="checkbox"]:checked::after {
+      content: '✓';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 0.55rem;
+      font-weight: bold;
+    }
+    .multi-select-item .check-label {
+      flex: 1;
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+
+  <!-- ==================== STICKY NAVIGATION ==================== -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-2">
+          <i class="fas fa-mosque text-[#8A1538] text-xl"></i>
+          <span class="font-tajawal font-bold text-[#8A1538] text-sm sm:text-base hidden sm:inline">Islamic Teacher OS</span>
+        </div>
+        <div class="nav-links flex items-center gap-1 sm:gap-2 overflow-x-auto">
+          <a href="#dashboard" class="nav-link active font-tajawal font-medium text-xs sm:text-sm px-2 sm:px-3 py-1.5 rounded-lg transition-all duration-200 text-gray-600 hover:bg-[#8A1538]/10 hover:text-[#8A1538]">الرئيسية</a>
+          <a href="#lesson-mode" class="nav-link font-tajawal font-medium text-xs sm:text-sm px-2 sm:px-3 py-1.5 rounded-lg transition-all duration-200 text-gray-600 hover:bg-[#8A1538]/10 hover:text-[#8A1538]">وضع التدريس</a>
+          <a href="#games" class="nav-link font-tajawal font-medium text-xs sm:text-sm px-2 sm:px-3 py-1.5 rounded-lg transition-all duration-200 text-gray-600 hover:bg-[#8A1538]/10 hover:text-[#8A1538]">الألعاب التعليمية</a>
+          <a href="#lesson-builder" class="nav-link font-tajawal font-medium text-xs sm:text-sm px-2 sm:px-3 py-1.5 rounded-lg transition-all duration-200 text-gray-600 hover:bg-[#8A1538]/10 hover:text-[#8A1538]">مولد الخطط</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="pt-16">
+
+    <!-- ============================================================ -->
+    <!-- SECTION 1: HERO & STRATEGIC EXECUTIVE DASHBOARD             -->
+    <!-- ============================================================ -->
+    <section id="dashboard" class="islamic-bg px-4 sm:px-6 lg:px-8 pt-0 pb-0">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center reveal visible py-4">
+          <div class="inline-flex items-center gap-3 bg-[#8A1538]/5 px-4 py-2 rounded-full text-[#8A1538] text-sm font-tajawal font-medium mb-4">
+            <i class="fas fa-gem text-[#EE9B00]"></i>
+            <span>الإصدار الأول MVP</span>
+          </div>
+          <h1 class="font-tajawal font-black text-3xl sm:text-4xl lg:text-5xl text-[#8A1538] leading-tight">
+            Islamic Teacher OS <span class="text-[#005F73]">(Qatar)</span>
+          </h1>
+          <p class="font-tajawal font-medium text-base sm:text-lg text-gray-500 mt-3">
+            نظام التشغيل المتكامل لمعلم التربية الإسلامية
+          </p>
+        </div>
+      </div>
+    </section>
+    <section id="lesson-mode" class="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-white to-[#F8F9FA]" style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Cdefs%3E%3Cpattern id='g' x='0' y='0' width='300' height='300' patternUnits='userSpaceOnUse'%3E%3Cpolygon points='150,20 180,120 280,150 180,180 150,280 120,180 20,150 120,120' fill='none' stroke='%238A1538' stroke-width='1.5' opacity='0.03'/%3E%3Cpolygon points='150,60 165,110 215,125 165,140 150,190 135,140 85,125 135,110' fill='none' stroke='%238A1538' stroke-width='1' opacity='0.02'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='300' height='300' fill='url(%23g)'/%3E%3C/svg%3E&quot;); background-repeat: repeat; background-size: 300px 300px;">
+      <div class="max-w-7xl mx-auto">
+
+        <!-- Header -->
+        <div class="text-center mb-6 reveal">
+          <span class="inline-flex items-center gap-2 bg-[#005F73]/5 px-4 py-2 rounded-full text-[#005F73] text-sm font-tajawal font-medium mb-3">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <span>وضع التدريس المباشر — وحدة التحكم والشرائح التفاعلية</span>
+          </span>
+          <h2 class="font-tajawal font-black text-2xl sm:text-3xl text-[#005F73]">وضع التدريس</h2>
+        </div>
+
+        <!-- Lesson Header Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5 bg-white rounded-xl shadow-sm border border-gray-100 p-3 sm:p-4 reveal">
+          <div class="flex items-center gap-3 sm:gap-5 flex-wrap">
+            <div class="flex items-center gap-1.5">
+              <i class="fas fa-book-open text-[#8A1538] text-sm"></i>
+              <span class="font-tajawal font-bold text-gray-700 text-sm">البر والإثم</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <i class="fas fa-users text-[#005F73] text-sm"></i>
+              <span class="font-tajawal text-gray-500 text-sm">الصفوف: السابع والثامن والتاسع</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <i class="fas fa-clock text-[#0A9396] text-sm"></i>
+              <span class="font-tajawal text-gray-500 text-sm">٤٥ دقيقة</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="pulse-dot" style="width:7px;height:7px;"></span>
+            <span class="font-tajawal text-green-600 text-xs">الحصة نشطة</span>
+            <span class="hidden sm:flex font-tajawal text-gray-400 text-xs bg-gray-100 px-2 py-0.5 rounded">MVP</span>
+          </div>
+        </div>
+
+        <!-- Main Teaching Layout -->
+        <div id="teachingLayout" class="teaching-layout reveal">
+
+          <!-- ===== LEFT: SLIDE VIEWER ===== -->
+          <div class="slide-viewer">
+            <div id="slideContent" class="slide-content">
+              <!-- Sample slides rendered by JS -->
+            </div>
+            <div class="slide-nav">
+              <button onclick="prevSlide()" class="nav-prev" title="السابق"><i class="fas fa-chevron-right"></i></button>
+              <button onclick="goToSlide(currentSlide - 1)" class="bg-gray-200 text-gray-500 hover:bg-gray-300 text-xs px-2 py-1 rounded" title="بداية العرض"><i class="fas fa-backward"></i></button>
+              <span class="slide-counter"><span id="currentSlideNum">١</span> / <span id="totalSlidesNum">١١</span></span>
+              <button onclick="goToSlide(currentSlide + 1)" class="bg-gray-200 text-gray-500 hover:bg-gray-300 text-xs px-2 py-1 rounded" title="نهاية العرض"><i class="fas fa-forward"></i></button>
+              <button onclick="nextSlide()" class="nav-next" title="التالي"><i class="fas fa-chevron-left"></i></button>
+            </div>
+          </div>
+
+          <!-- ===== RIGHT: CONTROL PANEL ===== -->
+          <div class="control-panel">
+
+            <!-- Upload slides -->
+            <div class="slide-upload-zone" id="slideUploadZone" onclick="document.getElementById('slideFileInput').click()">
+              <input type="file" id="slideFileInput" accept=".pdf,.pptx,.ppt" class="hidden" onchange="handleSlideUpload(this.files)">
+              <div class="flex items-center gap-2 justify-center">
+                <i class="fas fa-cloud-upload-alt text-[#8A1538] text-sm"></i>
+                <span class="font-tajawal text-gray-500 text-xs">ارفع عرض PowerPoint أو PDF</span>
+              </div>
+            </div>
+
+            <!-- Phase Timeline -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-3">
+              <div class="flex items-center gap-1.5 mb-2">
+                <i class="fas fa-list-check text-[#8A1538] text-xs"></i>
+                <h4 class="font-tajawal font-bold text-gray-700 text-xs">مسار الحصة — اختر المرحلة للانتقال</h4>
+              </div>
+              <div id="phaseTimeline" class="space-y-1.5">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <!-- Smart Timer -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-3 text-center">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-tajawal text-gray-400 text-xs">المؤقت</span>
+                <span id="phaseName" class="font-tajawal font-bold text-[#8A1538] text-xs">القراءة النموذجية</span>
+              </div>
+              <div id="phaseTimerDisplay" class="phase-timer">10:00</div>
+              <div class="flex items-center justify-center gap-1.5 mt-1">
+                <button id="teachPauseBtn" onclick="teachToggleTimer()" class="timer-btn bg-[#8A1538] text-white px-2.5 py-1 rounded-lg text-xs font-tajawal font-medium flex items-center gap-1 hover:bg-[#6e112d]">
+                  <i id="teachPauseIcon" class="fas fa-pause text-xs"></i> <span id="teachPauseLabel">إيقاف</span>
+                </button>
+                <button onclick="teachAddMinute()" class="timer-btn bg-[#0A9396]/10 text-[#0A9396] px-2.5 py-1 rounded-lg text-xs font-tajawal font-medium hover:bg-[#0A9396]/20">
+                  <i class="fas fa-plus text-xs"></i> +١
+                </button>
+                <button onclick="teachResetTimer()" class="timer-btn bg-gray-100 text-gray-500 px-2 py-1 rounded-lg text-xs font-tajawal font-medium hover:bg-gray-200">
+                  <i class="fas fa-redo text-xs"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Quick Tools -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-3">
+              <h4 class="font-tajawal font-bold text-gray-700 text-xs mb-2 flex items-center gap-1.5">
+                <i class="fas fa-bolt text-[#EE9B00]"></i>
+                <span>الأدوات السريعة</span>
+              </h4>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button onclick="openWheelModal()" class="flex flex-col items-center gap-1 bg-[#8A1538]/5 hover:bg-[#8A1538]/10 text-[#8A1538] p-2 rounded-lg transition-all duration-200 text-xs font-tajawal font-medium">
+                  <i class="fas fa-spinner text-sm"></i>
+                  <span>عجلة الأسماء</span>
+                </button>
+                <button onclick="openQuestionModal()" class="flex flex-col items-center gap-1 bg-[#0A9396]/5 hover:bg-[#0A9396]/10 text-[#0A9396] p-2 rounded-lg transition-all duration-200 text-xs font-tajawal font-medium">
+                  <i class="fas fa-question-circle text-sm"></i>
+                  <span>سؤال سريع</span>
+                </button>
+                <button onclick="toggleBoardMode()" class="board-btn flex flex-col items-center gap-1 bg-[#005F73]/5 hover:bg-[#005F73]/10 text-[#005F73] p-2 rounded-lg transition-all duration-200 text-xs font-tajawal font-medium">
+                  <i class="fas fa-expand text-sm"></i>
+                  <span>السبورة</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="flex items-center justify-between bg-white rounded-xl shadow-sm border border-gray-100 p-3">
+              <div class="flex items-center gap-1.5">
+                <i class="fas fa-user-graduate text-[#0A9396]"></i>
+                <span class="font-tajawal text-gray-500 text-xs">الطلاب: <span class="font-bold text-[#005F73]" id="teachActiveStudents">٨</span> نشط</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <i class="fas fa-star text-[#EE9B00]"></i>
+                <span class="font-tajawal text-gray-500 text-xs">النقاط: <span class="font-bold text-[#EE9B00]" id="teachPointsAwarded">١٥</span></span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <i class="fas fa-bell text-gray-400"></i>
+                <span class="font-tajawal text-gray-400 text-xs" id="teachSlideInfo">الشريحة ٤/١١</span>
+              </div>
+            </div>
+
+          </div><!-- /control-panel -->
+        </div><!-- /teaching-layout -->
+
+        <!-- Phase-slide mapping JSON (embedded data) -->
+        <div id="phaseMapData" class="hidden">[{"id":"tahiya","name":"التهيئة الحافزة","slides":[1,2],"duration":5,"status":"complete","desc":"عرض المقطع التربوي — الصدق والأمانة"},{"id":"ahdaf","name":"عرض أهداف الدرس","slides":[3],"duration":2,"status":"complete","desc":"الأهداف معروضة على الشاشة"},{"id":"qiraa","name":"القراءة النموذجية","slides":[4,5,6,7],"duration":10,"status":"active","desc":"قراءة الحديث — شرح المفردات"},{"id":"nashaat","name":"النشاط الجماعي","slides":[8],"duration":7,"status":"upcoming","desc":"تعليمات النشاط — مجموعات العمل"},{"id":"luba","name":"لعبة المطابقة","slides":[9],"duration":5,"status":"upcoming","desc":"مسابقة تفاعلية — تعلم تعاوني"},{"id":"taqwim","name":"التقويم الختامي","slides":[10,11],"duration":5,"status":"upcoming","desc":"أسئلة التقويم — التغذية الراجعة"}]</div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 4: SMART LESSON PLAN BUILDER                        -->
+    <!-- ============================================================ -->
+    <section id="lesson-builder" class="islamic-bg py-12 sm:py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-10 reveal">
+          <span class="inline-flex items-center gap-2 bg-[#EE9B00]/5 px-4 py-2 rounded-full text-[#EE9B00] text-sm font-tajawal font-medium mb-3">
+            <i class="fas fa-wand-magic-sparkles"></i>
+          </span>
+          <h2 class="font-tajawal font-black text-2xl sm:text-3xl text-[#8A1538]">مولدخـطة التحضير اليومـية</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Form (Right side in RTL) -->
+          <div class="reveal order-first lg:order-2">
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 sm:p-8">
+              <h3 class="font-tajawal font-bold text-gray-700 text-lg mb-6 flex items-center gap-2">
+                <i class="fas fa-sliders-h text-[#EE9B00]"></i>
+                <span>إعدادات الخطة</span>
+              </h3>
+              <div class="space-y-5">
+                <div>
+                  <label class="font-tajawal font-medium text-gray-600 text-sm block mb-2">المادة</label>
+                  <select id="selSubject" onchange="updatePreview()" class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 font-tajawal text-gray-700 bg-gray-50/50 transition-all">
+                    <option>التربية الإسلامية</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="font-tajawal font-medium text-gray-600 text-sm block mb-2">الباب</label>
+                  <select id="selBab" onchange="updatePreview()" class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 font-tajawal text-gray-700 bg-gray-50/50 transition-all">
+                    <option>الباب الأول</option>
+                    <option>الباب الثاني</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="font-tajawal font-medium text-gray-600 text-sm block mb-2">مجالات المادة</label>
+                  <select id="selField" onchange="updatePreview()" class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 font-tajawal text-gray-700 bg-gray-50/50 transition-all text-sm">
+                    <option>المجال الأول: القرآن الكريم</option>
+                    <option>المجال الثاني: الحديث النبوي الشريف</option>
+                    <option>المجال الثالث: العقيدة الإسلامية</option>
+                    <option>المجال الرابع: الفقه الإسلامي</option>
+                    <option>المجال الخامس: السيرة النبوية والبحوث</option>
+                    <option>المجال السادس: الآداب والأخلاق الإسلامية</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="font-tajawal font-medium text-gray-600 text-sm block mb-2">الصف</label>
+                  <select id="selGrade" onchange="updatePreview()" class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 font-tajawal text-gray-700 bg-gray-50/50 transition-all">
+                    <option>الصف السابع</option>
+                    <option>الصف الثامن</option>
+                    <option>الصف التاسع</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="font-tajawal font-medium text-gray-600 text-sm block mb-2">اسم المعلم</label>
+                  <select id="selTeacher" onchange="updatePreview()" class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 font-tajawal text-gray-700 bg-gray-50/50 transition-all text-sm">
+                    <option>—</option>
+                    <option>أ. أحمد محمد</option>
+                    <option>أ. خالد علي</option>
+                    <option>أ. سعيد حسن</option>
+                    <option>أ. عبدالله يوسف</option>
+                    <option>أ. محمد إبراهيم</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="font-tajawal font-medium text-gray-600 text-sm block mb-2">عنوان الدرس</label>
+                  <select id="selLessonTitle" onchange="updatePreview()" class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 font-tajawal text-gray-700 bg-gray-50/50 transition-all text-sm">
+                    <option>سورة مريم (51-98) (تلاوة وتجويد)</option>
+                    <option>المد اللازم والمد العارض للسكون</option>
+                    <option>سورة الطلاق (حفظ)</option>
+                    <option>البرّ والإثم (شرح وحفظ)</option>
+                    <option>فضل حسن الخلق (شرح وحفظ)</option>
+                    <option>الشرك</option>
+                    <option>مشروعية الزكاة وأحكامها</option>
+                    <option>الأموال التي تجب فيها الزكاة</option>
+                    <option>يوم حنين (8 هـ)</option>
+                    <option>التفاؤل وحسن الظن بالله تعالى</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="font-tajawal font-medium text-gray-600 text-sm block mb-2">اليوم والتاريخ</label>
+                  <div class="flex items-center gap-2">
+                    <input id="selDateFrom" onchange="updatePreview()" type="date" class="form-input flex-1 border border-gray-200 rounded-xl px-4 py-3 font-tajawal text-gray-700 bg-gray-50/50 transition-all text-sm">
+                    <span class="font-tajawal text-gray-400 text-sm">إلى</span>
+                    <input id="selDateTo" onchange="updatePreview()" type="date" class="form-input flex-1 border border-gray-200 rounded-xl px-4 py-3 font-tajawal text-gray-700 bg-gray-50/50 transition-all text-sm">
+                  </div>
+                </div>
+                <div>
+                  <label class="font-tajawal font-medium text-gray-600 text-sm block mb-2">نتاجات التعلم</label>
+                  <select id="selOutcomes" onchange="updatePreview()" class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 font-tajawal text-gray-700 bg-gray-50/50 transition-all text-sm">
+                    <option>—</option>
+                    <option>يتلو الآيات الكريمة تلاوة صحيحة مع تجويد الأحكام</option>
+                    <option>يفسر معاني المفردات القرآنية ويستنبط الأحكام</option>
+                    <option>يحفظ الحديث النبوي الشريف ويشرح معانيه</option>
+                    <option>يستنتج القيم التربوية من النصوص الشرعية</option>
+                    <option>يطبق القواعد الفقهية في مواقف حياتية</option>
+                    <option>يحلل الأحداث التاريخية ويستخلص العبر</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="font-tajawal font-medium text-gray-600 text-sm block mb-2">القيم الأساسية <span class="text-gray-400 text-xs">(اختر واحدة أو أكثر)</span></label>
+                  <div class="multi-select" id="valueMultiSelect">
+                    <div class="multi-select-trigger" onclick="toggleValueDropdown(event)">
+                      <div class="multi-select-tags" id="valueTags">
+                        <span class="multi-select-placeholder">اختر القيم...</span>
+                      </div>
+                      <i class="fas fa-chevron-down text-gray-400 text-xs"></i>
+                    </div>
+                    <div class="multi-select-dropdown hidden" id="valueDropdown"></div>
+                  </div>
+                </div>
+                <div>
+                  <label class="font-tajawal font-medium text-gray-600 text-sm block mb-2">الكفايات الأساسية <span class="text-gray-400 text-xs">(اختر واحدة أو أكثر)</span></label>
+                  <div class="multi-select" id="competencyMultiSelect">
+                    <div class="multi-select-trigger" onclick="toggleCompDropdown(event)">
+                      <div class="multi-select-tags" id="competencyTags">
+                        <span class="multi-select-placeholder">اختر الكفايات...</span>
+                      </div>
+                      <i class="fas fa-chevron-down text-gray-400 text-xs"></i>
+                    </div>
+                    <div class="multi-select-dropdown hidden" id="competencyDropdown"></div>
+                  </div>
+                </div>
+                <div>
+                  <label class="font-tajawal font-medium text-gray-600 text-sm block mb-2">المصطلحات والمفاهيم الرئيسة</label>
+                  <select id="selTerms" onchange="updatePreview()" class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 font-tajawal text-gray-700 bg-gray-50/50 transition-all text-sm">
+                    <option>—</option>
+                    <option>البر، الإثم، التقوى، حسن الخلق</option>
+                    <option>التجويد، المد اللازم، المد العارض للسكون</option>
+                    <option>الشرك، التوحيد، العقيدة</option>
+                    <option>الزكاة، النصاب، الحول، الأموال الزكوية</option>
+                    <option>السرية، الغزوة، الفتح، الهجرة</option>
+                    <option>التفاؤل، حسن الظن، التوكل، الصبر</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="font-tajawal font-medium text-gray-600 text-sm block mb-2">استراتيجيات التدريس <span class="text-gray-400 text-xs">(اختر واحدة أو أكثر)</span></label>
+                  <div class="multi-select" id="strategyMultiSelect">
+                    <div class="multi-select-trigger" onclick="toggleStratDropdown(event)">
+                      <div class="multi-select-tags" id="strategyTags">
+                        <span class="multi-select-placeholder">اختر الاستراتيجيات...</span>
+                      </div>
+                      <i class="fas fa-chevron-down text-gray-400 text-xs"></i>
+                    </div>
+                    <div class="multi-select-dropdown hidden" id="strategyDropdown"></div>
+                  </div>
+                </div>
+                <div>
+                  <label class="font-tajawal font-medium text-gray-600 text-sm block mb-2">الوسائل التعليمية <span class="text-gray-400 text-xs">(اختر واحدة أو أكثر)</span></label>
+                  <div class="multi-select" id="toolMultiSelect">
+                    <div class="multi-select-trigger" onclick="toggleToolDropdown(event)">
+                      <div class="multi-select-tags" id="toolTags">
+                        <span class="multi-select-placeholder">اختر الوسائل...</span>
+                      </div>
+                      <i class="fas fa-chevron-down text-gray-400 text-xs"></i>
+                    </div>
+                    <div class="multi-select-dropdown hidden" id="toolDropdown"></div>
+                  </div>
+                </div>
+                <div>
+                  <label class="font-tajawal font-medium text-gray-600 text-sm block mb-2">مصادر التعلم الرئيسة</label>
+                  <select id="selMainSources" onchange="updatePreview()" class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 font-tajawal text-gray-700 bg-gray-50/50 transition-all text-sm">
+                    <option>—</option>
+                    <option>الكتاب المدرسي</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="font-tajawal font-medium text-gray-600 text-sm block mb-2">مصادر التعلم المساندة <span class="text-gray-400 text-xs">(إن وجدت)</span></label>
+                  <textarea id="selSubSources" oninput="updatePreview()" rows="2" class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 font-tajawal text-gray-700 bg-gray-50/50 transition-all resize-none text-sm" placeholder="أضف مصادر التعلم المساندة..."></textarea>
+                </div>
+                <div class="flex flex-col gap-3">
+                  <button type="button" onclick="generateAIContent()" class="w-full bg-gradient-to-l from-[#0A9396] to-[#005F73] text-white font-tajawal font-bold py-3 rounded-xl hover:shadow-lg transition-all duration-300 active:scale-[0.98] flex items-center justify-center gap-2">
+                    <i class="fas fa-robot"></i>
+                    <span>توليد محتوى الخطة بالذكاء الاصطناعي</span>
+                    <i class="fas fa-star text-yellow-300"></i>
+                  </button>
+                  <button type="button" onclick="document.getElementById('textbookInput').click()" class="w-full bg-gradient-to-l from-[#8A1538] to-[#6B1028] text-white font-tajawal font-bold py-3 rounded-xl hover:shadow-lg transition-all duration-300 active:scale-[0.98] flex items-center justify-center gap-2">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>رفع الكتاب المدرسي PDF</span>
+                  </button>
+                  <input type="file" id="textbookInput" accept=".pdf" onchange="loadTextbook(this)" style="display:none">
+                  <div id="textbookSection" style="display:none" class="border border-gray-200 rounded-xl p-3 bg-gray-50/50">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="font-tajawal font-bold text-[#8A1538] text-sm">الكتاب المدرسي</span>
+                      <span id="textbookStatus" class="font-tajawal text-xs text-gray-500"></span>
+                    </div>
+                    <textarea id="textbookText" rows="4" class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 font-tajawal text-gray-700 bg-white transition-all resize-none text-sm" placeholder="سيظهر محتوى الكتاب هنا بعد الرفع..."></textarea>
+                    <button type="button" onclick="generateFromTextbook()" class="mt-2 w-full bg-gradient-to-l from-[#005F73] to-[#0A9396] text-white font-tajawal font-bold py-2 rounded-xl hover:shadow-lg transition-all duration-300 active:scale-[0.98] text-sm flex items-center justify-center gap-2">
+                      <i class="fas fa-magic"></i>
+                      <span>توليد المحتوى من الكتاب</span>
+                    </button>
+                  </div>
+                  <div class="flex gap-3">
+                    <button type="button" onclick="updatePreview()" class="flex-1 bg-gradient-to-l from-[#8A1538] to-[#005F73] text-white font-tajawal font-bold py-3 rounded-xl hover:shadow-lg transition-all duration-300 active:scale-[0.98]">
+                      <i class="fas fa-sync-alt ml-2"></i>تحديث الخطة
+                    </button>
+                    <button type="button" onclick="exportWord()" class="flex-1 bg-gradient-to-l from-[#EE9B00] to-[#8A1538] text-white font-tajawal font-bold py-3 rounded-xl hover:shadow-lg transition-all duration-300 active:scale-[0.98]">
+                      <i class="fas fa-file-word ml-2"></i>تصدير Word
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Preview (Left side in RTL) -->
+          <div class="reveal order-2 lg:order-1">
+            <div class="plan-preview rounded-2xl shadow-lg p-6 sm:p-8 min-h-[400px]">
+              <div class="text-center mb-6">
+                <h3 class="font-tajawal font-bold text-[#8A1538] text-xl">خـطة التحضير اليومـية</h3>
+                <p class="font-tajawal text-gray-500 text-xs mt-1">العام الدراسي 2026 / 2027 – الفصل الدراسي الأول</p>
+                <span class="inline-block font-tajawal text-gray-400 text-xs bg-gray-100 px-3 py-0.5 rounded-full mt-1">معتمدة من وزارة التربية والتعليم</span>
+              </div>
+
+              <table class="w-full border-collapse border border-gray-200 rounded-xl overflow-hidden text-sm" style="margin:0 auto;">
+                <tbody>
+                  <tr class="border-b border-gray-200">
+                    <td class="font-tajawal font-bold text-gray-500 px-3 py-2 w-[12.5%] border-l border-gray-200" style="background-color:#F2F2F2;">المادة الدراسية</td>
+                    <td class="font-tajawal text-gray-700 px-3 py-2 w-[25%] border-l border-gray-200" style="color:#000000;" id="previewSubject">التربية الإسلامية</td>
+                    <td class="font-tajawal font-bold text-gray-500 px-3 py-2 w-[12.5%] border-l border-gray-200" style="background-color:#F2F2F2;">اسم المعلم</td>
+                    <td class="font-tajawal text-gray-700 px-3 py-2 w-[25%]" style="color:#000000;" id="previewTeacher">—</td>
+                  </tr>
+                  <tr class="border-b border-gray-200">
+                    <td class="font-tajawal font-bold text-gray-500 px-3 py-2 border-l border-gray-200" style="background-color:#F2F2F2;">الوحدة / المحور / المجال</td>
+                    <td class="font-tajawal text-gray-700 px-3 py-2 border-l border-gray-200" style="color:#000000;" id="previewField">المجال الأول: القرآن الكريم</td>
+                    <td class="font-tajawal font-bold text-gray-500 px-3 py-2 border-l border-gray-200" style="background-color:#F2F2F2;">عنوان الدرس</td>
+                    <td class="font-tajawal text-gray-700 px-3 py-2" style="color:#000000;" id="previewLessonTitle">—</td>
+                  </tr>
+                  <tr class="border-b border-gray-200">
+                    <td class="font-tajawal font-bold text-gray-500 px-3 py-2 border-l border-gray-200" style="background-color:#F2F2F2;">الصف</td>
+                    <td class="font-tajawal text-gray-700 px-3 py-2 border-l border-gray-200" style="color:#000000;" id="previewGrade">الصف التاسع</td>
+                    <td class="font-tajawal font-bold text-gray-500 px-3 py-2 border-l border-gray-200" style="background-color:#F2F2F2;">اليوم والتاريخ</td>
+                    <td class="font-tajawal text-gray-700 px-3 py-2" style="color:#000000;" id="previewDate">—</td>
+                  </tr>
+                  <tr class="border-b border-gray-200">
+                    <td class="font-tajawal font-bold text-gray-500 px-3 py-2 align-top" style="background-color:#F2F2F2;width:12.5%;">نتاجات التعلم:</td>
+                    <td colspan="3" class="font-tajawal text-gray-700 px-3 py-2 align-top" style="color:#000000;"><span id="previewOutcomes">—</span></td>
+                  </tr>
+                  <tr class="border-b border-gray-200">
+                    <td class="font-tajawal font-bold text-gray-500 px-3 py-2 border-l border-gray-200" style="background-color:#F2F2F2;">الكفايات الأساسية</td>
+                    <td class="font-tajawal text-gray-700 px-3 py-2 leading-relaxed border-l border-gray-200" style="color:#000000;" id="previewCompetencies">—</td>
+                    <td class="font-tajawal font-bold text-gray-500 px-3 py-2 border-l border-gray-200" style="background-color:#F2F2F2;">القيم الأساسية</td>
+                     <td class="font-tajawal text-gray-700 px-3 py-2 leading-relaxed" style="color:#000000;" id="previewValue">—</td>
+                     </tr>
+                     <tr class="border-b border-gray-200">
+                       <td class="font-tajawal font-bold text-gray-500 px-3 py-2 border-l border-gray-200" style="background-color:#F2F2F2;">المصطلحات والمفاهيم الرئيسة</td>
+                       <td class="font-tajawal text-gray-700 px-3 py-2 border-l border-gray-200" style="color:#000000;" id="previewTerms">—</td>
+                       <td class="font-tajawal font-bold text-gray-500 px-3 py-2 border-l border-gray-200" style="background-color:#F2F2F2;">الوسائل التعليمية</td>
+                       <td class="font-tajawal text-gray-700 px-3 py-2 leading-relaxed" style="color:#000000;" id="previewTool">—</td>
+                  </tr>
+                  <tr>
+                    <td class="font-tajawal font-bold text-gray-500 px-3 py-2 border-l border-gray-200" style="background-color:#F2F2F2;">مصادر التعلم الرئيسة</td>
+                    <td class="font-tajawal text-gray-700 px-3 py-2 border-l border-gray-200" style="color:#000000;" id="previewMainSources">—</td>
+                    <td class="font-tajawal font-bold text-gray-500 px-3 py-2 border-l border-gray-200" style="background-color:#F2F2F2;">مصادر التعلم المساندة (إن وجدت)</td>
+                    <td class="font-tajawal text-gray-700 px-3 py-2" style="color:#000000;" id="previewSubSources">—</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- Footer line and text -->
+              <div class="mt-2">
+                <hr class="border-t border-gray-300 mb-1">
+                <p class="font-tajawal text-xs text-right" style="color:#000000;">خطة التحضير اليومية لمادة التربية الإسلامية- العام الدراسي 2026-2027</p>
+              </div>
+
+              <!-- Lesson Execution Table -->
+              <table class="w-full border-collapse border border-gray-200 rounded-xl overflow-hidden text-sm mt-4" style="margin:0 auto;">
+                <tbody id="executionBody">
+                  <tr class="border-b border-gray-200">
+                    <td colspan="3" class="font-tajawal font-bold text-gray-500 px-3 py-2 text-center" style="background-color:#F2F2F2;border-left:1px solid #e5e7eb;">التهيئة</td>
+                    <td class="font-tajawal font-bold text-gray-500 px-3 py-2 text-center" style="background-color:#F2F2F2;">الزمن</td>
+                  </tr>
+                  <tr class="border-b border-gray-200">
+                    <td colspan="3" class="font-tajawal text-gray-700 px-3 py-2" style="color:#000;border-left:1px solid #e5e7eb;"></td>
+                    <td class="font-tajawal text-gray-700 px-3 py-2 text-center" style="color:#000;">5د</td>
+                  </tr>
+                  <tr>
+                    <td class="font-tajawal font-bold text-gray-500 px-3 py-2" style="background-color:#F2F2F2;border-left:1px solid #e5e7eb;">أهداف التعلم : يتوقع من الطالب في نهاية الحصة أن:</td>
+                    <td class="font-tajawal font-bold text-gray-500 px-3 py-2" style="background-color:#F2F2F2;border-left:1px solid #e5e7eb;">أنشطة التعليم والتعلم</td>
+                    <td class="font-tajawal font-bold text-gray-500 px-3 py-2" style="background-color:#F2F2F2;border-left:1px solid #e5e7eb;">التقويم البنائي</td>
+                    <td class="font-tajawal font-bold text-gray-500 px-3 py-2" style="background-color:#F2F2F2;">الزمن</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div id="profStandardsContainer" style="margin:24px 0 16px;"></div>
+              <div id="strategiesTableContainer" style="margin:24px 0 16px;"></div>
+              <div id="selfReflectionContainer" style="margin:24px 0 16px;"></div>
+              <div id="changesContainer" style="margin:24px 0 16px;"></div>
+              <div id="signatureContainer" style="margin:24px 0 16px;"></div>
+
+              <!-- Auto-Standard Injection Paragraph -->
+              <div class="mt-4 p-4 sm:p-5 bg-gradient-to-l from-[#8A1538]/[0.04] to-[#005F73]/[0.04] border border-[#8A1538]/10 rounded-xl">
+                <div class="flex items-center gap-2 mb-2">
+                  <i class="fas fa-file-shield text-[#8A1538] text-sm"></i>
+                  <span class="font-tajawal font-bold text-[#8A1538] text-xs">فقرة الحقن القياسي التلقائي</span>
+                </div>
+                <p class="font-tajawal text-gray-600 text-xs sm:text-sm leading-relaxed">
+                  تم عرض أهداف التعلم ومناقشتها مع الطلبة، وتوظيف استراتيجيات تعلم متنوعة تتمحور حول الطالب، مع مراعاة الفروق الفردية من خلال أنشطة متدرجة المستوى. كما تم استخدام الوسائل التقنية ومصادر التعلم المناسبة، وتضمين الكفايات والقيم الأساسية في سياق التعلم، وتطبيق أساليب تقويم متنوعة مصحوبة بتغذية راجعة مستمرة، مع إدارة فعالة للوقت وبيئة تعلم إيجابية وآمنة.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-gradient-to-l from-[#8A1538] to-[#005F73] text-white py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto text-center">
+      <div class="flex items-center justify-center gap-2 mb-3">
+        <i class="fas fa-mosque text-[#EE9B00]"></i>
+        <span class="font-tajawal font-bold text-lg">Islamic Teacher OS <span class="text-[#EE9B00]">(Qatar)</span></span>
+      </div>
+      <p class="font-tajawal text-white/70 text-sm">نظام التشغيل المتكامل لمعلم التربية الإسلامية — الإصدار الأول MVP</p>
+      <p class="font-tajawal text-white/40 text-xs mt-2">مصمم وفق معايير وزارة التربية والتعليم بدولة قطر • جميع الحقوق محفوظة 2026</p>
+    </div>
+  </footer>
+
+  <!-- ============================================================ -->
+  <!-- JAVASCRIPT                                                   -->
+  <!-- ============================================================ -->
+  <script>
+    // ============================
+    // 1. NAVIGATION ACTIVE LINK + SCROLL SPY
+    // ============================
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    function updateActiveLink() {
+      let current = '';
+      sections.forEach(s => {
+        const rect = s.getBoundingClientRect();
+        if (rect.top <= 200) current = s.id;
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+    }
+    window.addEventListener('scroll', updateActiveLink);
+    window.addEventListener('load', updateActiveLink);
+
+    // ============================
+    // 2. SCROLL REVEAL ANIMATIONS (Intersection Observer)
+    // ============================
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.10, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // ============================
+    // 4. SMART TIMER (legacy - kept for compatibility)
+    // ============================
+
+    // ============================
+    // 6. MULTI-SELECT STRATEGY PICKER
+    // ============================
+    const STRATEGIES = [
+      'التعليم المباشر', 'الحوار والمناقشة', 'النمذجة', 'مخطط فين', 'محطات التعلم',
+      'التعلم الذاتي', 'العصف الذهني', 'الألعاب التربوية', 'الخرائط الذهنية', 'سكامبر للتفكير الإبداعي',
+      'التعلم الثنائي', 'حل المشكلات', 'الأنشطة الصورية', 'المشاريع', 'القبعات الست',
+      'التعلم التعاوني', 'الاستكشاف والاستقصاء', 'تمثيل الأدوار', 'الأبحاث', 'الصفوف المقلوبة',
+      'إستراتيجيات أخرى — شاهد دون ناقش'
+    ];
+    let selectedStrategies = [];
+    let stratOpen = false;
+
+    function buildStratDropdown() {
+      const dd = document.getElementById('strategyDropdown');
+      dd.innerHTML = STRATEGIES.map((s, i) =>
+        `<label class="multi-select-item">
+          <input type="checkbox" value="${i}" onchange="toggleStratItem(this)" ${selectedStrategies.includes(i) ? 'checked' : ''}>
+          <span class="check-label">${s}</span>
+        </label>`
+      ).join('');
+    }
+
+    function renderStratTags() {
+      const tags = document.getElementById('strategyTags');
+      if (selectedStrategies.length === 0) {
+        tags.innerHTML = '<span class="multi-select-placeholder">اختر الاستراتيجيات...</span>';
+        return;
+      }
+      tags.innerHTML = selectedStrategies.map(i =>
+        `<span class="multi-select-tag">${STRATEGIES[i]} <button onclick="removeStrat(${i});event.stopPropagation();">✕</button></span>`
+      ).join('');
+    }
+
+    window.toggleStratDropdown = function(e) {
+      stratOpen = !stratOpen;
+      document.getElementById('strategyDropdown').classList.toggle('hidden', !stratOpen);
+      e.stopPropagation();
+    };
+
+    window.toggleStratItem = function(cb) {
+      const val = parseInt(cb.value);
+      if (cb.checked) {
+        if (!selectedStrategies.includes(val)) selectedStrategies.push(val);
+      } else {
+        selectedStrategies = selectedStrategies.filter(v => v !== val);
+      }
+      renderStratTags();
+      updatePreview();
+    };
+
+    window.removeStrat = function(i) {
+      selectedStrategies = selectedStrategies.filter(v => v !== i);
+      renderStratTags();
+      // Sync checkbox
+      document.querySelectorAll('#strategyDropdown input[type="checkbox"]').forEach(cb => {
+        if (parseInt(cb.value) === i) cb.checked = false;
+      });
+      updatePreview();
+    };
+
+    // Close dropdown on outside click
+    document.addEventListener('click', function(e) {
+      if (stratOpen && !document.getElementById('strategyMultiSelect').contains(e.target)) {
+        stratOpen = false;
+        document.getElementById('strategyDropdown').classList.add('hidden');
+      }
+      if (toolOpen && !document.getElementById('toolMultiSelect').contains(e.target)) {
+        toolOpen = false;
+        document.getElementById('toolDropdown').classList.add('hidden');
+      }
+      if (compOpen && !document.getElementById('competencyMultiSelect').contains(e.target)) {
+        compOpen = false;
+        document.getElementById('competencyDropdown').classList.add('hidden');
+      }
+      if (valueOpen && !document.getElementById('valueMultiSelect').contains(e.target)) {
+        valueOpen = false;
+        document.getElementById('valueDropdown').classList.add('hidden');
+      }
+    });
+
+    // ============================
+    // 7. MULTI-SELECT TOOLS PICKER
+    // ============================
+    const TOOLS = [
+      'السبورة البيضاء', 'تطبيقات السبورة الذكية', 'الملصقات والبطاقات',
+      'الفيديو', 'جهاز العرض', 'العروض التقديمية', 'أوراق العمل',
+      'أخرى (تذكر) قصة'
+    ];
+    let selectedTools = [];
+    let toolOpen = false;
+
+    function buildToolDropdown() {
+      const dd = document.getElementById('toolDropdown');
+      dd.innerHTML = TOOLS.map((s, i) =>
+        `<label class="multi-select-item">
+          <input type="checkbox" value="${i}" onchange="toggleToolItem(this)" ${selectedTools.includes(i) ? 'checked' : ''}>
+          <span class="check-label">${s}</span>
+        </label>`
+      ).join('');
+    }
+
+    function renderToolTags() {
+      const tags = document.getElementById('toolTags');
+      if (selectedTools.length === 0) {
+        tags.innerHTML = '<span class="multi-select-placeholder">اختر الوسائل...</span>';
+        return;
+      }
+      tags.innerHTML = selectedTools.map(i =>
+        `<span class="multi-select-tag">${TOOLS[i]} <button onclick="removeTool(${i});event.stopPropagation();">✕</button></span>`
+      ).join('');
+    }
+
+    window.toggleToolDropdown = function(e) {
+      toolOpen = !toolOpen;
+      document.getElementById('toolDropdown').classList.toggle('hidden', !toolOpen);
+      e.stopPropagation();
+    };
+
+    window.toggleToolItem = function(cb) {
+      const val = parseInt(cb.value);
+      if (cb.checked) {
+        if (!selectedTools.includes(val)) selectedTools.push(val);
+      } else {
+        selectedTools = selectedTools.filter(v => v !== val);
+      }
+      renderToolTags();
+      updatePreview();
+    };
+
+    window.removeTool = function(i) {
+      selectedTools = selectedTools.filter(v => v !== i);
+      renderToolTags();
+      document.querySelectorAll('#toolDropdown input[type="checkbox"]').forEach(cb => {
+        if (parseInt(cb.value) === i) cb.checked = false;
+      });
+      updatePreview();
+    };
+
+    // Close tool dropdown on outside click
+    document.addEventListener('click', function(e) {
+      // ... handled above in the same listener
+    });
+
+    // ============================
+    // 8. MULTI-SELECT COMPETENCIES PICKER
+    // ============================
+    const COMPETENCIES = [
+      'التفكير الإبداعي والتفكير الناقد', 'الكفاية اللغوية', 'الكفاية العددية',
+      'التواصل', 'التعاون والمشاركة', 'التقصي والبحث', 'حل المشكلات'
+    ];
+    let selectedCompetencies = [];
+    let compOpen = false;
+
+    function buildCompDropdown() {
+      const dd = document.getElementById('competencyDropdown');
+      dd.innerHTML = COMPETENCIES.map((s, i) =>
+        `<label class="multi-select-item">
+          <input type="checkbox" value="${i}" onchange="toggleCompItem(this)" ${selectedCompetencies.includes(i) ? 'checked' : ''}>
+          <span class="check-label">${s}</span>
+        </label>`
+      ).join('');
+    }
+
+    function renderCompTags() {
+      const tags = document.getElementById('competencyTags');
+      if (selectedCompetencies.length === 0) {
+        tags.innerHTML = '<span class="multi-select-placeholder">اختر الكفايات...</span>';
+        return;
+      }
+      tags.innerHTML = selectedCompetencies.map(i =>
+        `<span class="multi-select-tag">${COMPETENCIES[i]} <button onclick="removeComp(${i});event.stopPropagation();">✕</button></span>`
+      ).join('');
+    }
+
+    window.toggleCompDropdown = function(e) {
+      compOpen = !compOpen;
+      document.getElementById('competencyDropdown').classList.toggle('hidden', !compOpen);
+      e.stopPropagation();
+    };
+
+    window.toggleCompItem = function(cb) {
+      const val = parseInt(cb.value);
+      if (cb.checked) {
+        if (!selectedCompetencies.includes(val)) selectedCompetencies.push(val);
+      } else {
+        selectedCompetencies = selectedCompetencies.filter(v => v !== val);
+      }
+      renderCompTags();
+      updatePreview();
+    };
+
+    window.removeComp = function(i) {
+      selectedCompetencies = selectedCompetencies.filter(v => v !== i);
+      renderCompTags();
+      document.querySelectorAll('#competencyDropdown input[type="checkbox"]').forEach(cb => {
+        if (parseInt(cb.value) === i) cb.checked = false;
+      });
+      updatePreview();
+    };
+
+    // Close comp dropdown on outside click
+    document.addEventListener('click', function(e) {
+      if (compOpen && !document.getElementById('competencyMultiSelect').contains(e.target)) {
+        compOpen = false;
+        document.getElementById('competencyDropdown').classList.add('hidden');
+      }
+    });
+
+    const VALUES = [
+      'القيم الإسلامية', 'التراث الثقافي العربي والقطري',
+      'الاحترام والتعاطف', 'الإيجابية والمثابرة',
+      'الحقوق والمسؤولية والنزاهة الشخصية'
+    ];
+    let selectedValues = [];
+    let valueOpen = false;
+
+    function buildValueDropdown() {
+      const dd = document.getElementById('valueDropdown');
+      dd.innerHTML = VALUES.map((s, i) =>
+        `<label class="multi-select-item">
+          <input type="checkbox" value="${i}" onchange="toggleValueItem(this)" ${selectedValues.includes(i) ? 'checked' : ''}>
+          <span class="check-label">${s}</span>
+        </label>`
+      ).join('');
+    }
+
+    function renderValueTags() {
+      const tags = document.getElementById('valueTags');
+      if (selectedValues.length === 0) {
+        tags.innerHTML = '<span class="multi-select-placeholder">اختر القيم...</span>';
+        return;
+      }
+      tags.innerHTML = selectedValues.map(i =>
+        `<span class="multi-select-tag">${VALUES[i]} <button onclick="removeValue(${i});event.stopPropagation();">✕</button></span>`
+      ).join('');
+    }
+
+    window.toggleValueDropdown = function(e) {
+      valueOpen = !valueOpen;
+      document.getElementById('valueDropdown').classList.toggle('hidden', !valueOpen);
+      e.stopPropagation();
+    };
+
+    window.toggleValueItem = function(cb) {
+      const val = parseInt(cb.value);
+      if (cb.checked) {
+        if (!selectedValues.includes(val)) selectedValues.push(val);
+      } else {
+        selectedValues = selectedValues.filter(v => v !== val);
+      }
+      renderValueTags();
+      updatePreview();
+    };
+
+    window.removeValue = function(i) {
+      selectedValues = selectedValues.filter(v => v !== i);
+      renderValueTags();
+      document.querySelectorAll('#valueDropdown input[type="checkbox"]').forEach(cb => {
+        if (parseInt(cb.value) === i) cb.checked = false;
+      });
+      updatePreview();
+    };
+
+    // ============================
+    // 9. LESSON PLAN PREVIEW
+    // ============================
+    let currentExecution = null;
+    let currentIntro = '';
+    window.updatePreview = function() {
+      const subj = document.getElementById('selSubject').value;
+      const grade = document.getElementById('selGrade').value;
+      const teacher = document.getElementById('selTeacher').value;
+      const lessonTitle = document.getElementById('selLessonTitle').value;
+      const dateFrom = document.getElementById('selDateFrom').value;
+      const dateTo = document.getElementById('selDateTo').value;
+      const date = (dateFrom && dateTo) ? dateFrom + ' إلى ' + dateTo : (dateFrom || dateTo || '—');
+      const outcomes = document.getElementById('selOutcomes').value || document.getElementById('previewOutcomes').textContent;
+      const fieldName = document.getElementById('selField').value;
+      const valText = selectedValues.length > 0 ? selectedValues.map(i => VALUES[i]).join('، ') : '—';
+      const compText = selectedCompetencies.length > 0 ? selectedCompetencies.map(i => COMPETENCIES[i]).join('، ') : '—';
+      const termsText = document.getElementById('selTerms').value;
+      const toolText = selectedTools.length > 0 ? selectedTools.map(i => TOOLS[i]).join('، ') : '—';
+      const bab = document.getElementById('selBab').value;
+      const mainSrc = document.getElementById('selMainSources').value;
+      const subSrc = document.getElementById('selSubSources').value.trim() || '—';
+
+      document.getElementById('previewSubject').textContent = subj;
+      document.getElementById('previewGrade').textContent = grade;
+      document.getElementById('previewField').textContent = fieldName;
+      document.getElementById('previewValue').textContent = valText;
+      document.getElementById('previewCompetencies').textContent = compText;
+      document.getElementById('previewTerms').textContent = termsText;
+      document.getElementById('previewTool').textContent = toolText;
+      document.getElementById('previewMainSources').textContent = mainSrc;
+      document.getElementById('previewSubSources').textContent = subSrc;
+      document.getElementById('previewTeacher').textContent = teacher;
+      document.getElementById('previewLessonTitle').textContent = lessonTitle;
+      document.getElementById('previewDate').textContent = date;
+      document.getElementById('previewOutcomes').textContent = outcomes;
+
+      renderExecution();
+
+      // Subtle pulse animation on preview
+      const preview = document.querySelector('.plan-preview');
+      preview.style.transition = 'box-shadow 0.3s ease';
+      preview.style.boxShadow = '0 0 0 3px rgba(138,21,56,0.15)';
+      setTimeout(() => { preview.style.boxShadow = ''; }, 500);
+    };
+
+    window.exportWord = function() {
+      function v(id) { const el = document.getElementById(id); return el ? (el.tagName === 'TEXTAREA' ? el.value.trim() || '' : el.value || '') : ''; }
+      const subj = v('selSubject'), field = v('selField'), grade = v('selGrade');
+      const teacher = v('selTeacher'), lesson = v('selLessonTitle');
+      const dF = document.getElementById('selDateFrom').value;
+      const dT = document.getElementById('selDateTo').value;
+      const date = (dF && dT) ? dF + ' إلى ' + dT : (dF || dT || '');
+      const outcomes = document.getElementById('previewOutcomes').textContent;
+      const valText = selectedValues.length ? selectedValues.map(i => VALUES[i]).join('، ') : '';
+      const compText = selectedCompetencies.length ? selectedCompetencies.map(i => COMPETENCIES[i]).join('، ') : '';
+      const terms = v('selTerms'), toolText = selectedTools.length ? selectedTools.map(i => TOOLS[i]).join('، ') : '';
+      const mainSrc = v('selMainSources'), subSrc = v('selSubSources');
+
+      function row(label, value, label2, value2, isLabelGray) {
+        const lbg = isLabelGray ? 'background-color:#F2F2F2;' : '';
+        const lbg2 = 'background-color:#F2F2F2;';
+        return `<tr>
+          <td style="${lbg}border:1px solid #999;padding:4px 8px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;font-weight:bold;color:#000;width:12.5%;">${label}</td>
+          <td style="border:1px solid #999;padding:4px 8px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;width:25%;">${value}</td>
+          <td style="${lbg2}border:1px solid #999;padding:4px 8px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;font-weight:bold;color:#000;width:12.5%;">${label2}</td>
+          <td style="border:1px solid #999;padding:4px 8px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;width:25%;">${value2}</td>
+        </tr>`;
+      }
+
+      const html = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head><meta charset="UTF-8"><title>خطة التحضير اليومية</title>
+<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->
+<style>
+@page { size: 14in 8.5in; margin-left: 0.5in; margin-right: 0.5in; margin-top: 0.5in; margin-bottom: 0.5in; }
+body { direction: rtl; font-family: 'Sakkal Majalla',sans-serif; font-size: 16pt; color: #000; font-variant-numeric: lining-nums; }
+table { width: 100%; border-collapse: collapse; margin: 0 auto; }
+td, th { border: 1px solid #999; padding: 3px 8px; font-family: 'Sakkal Majalla',sans-serif; font-size: 16pt; }
+</style>
+<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->
+</head>
+<body>
+<table>
+<tr><td colspan="4" style="background-color:#D9D9D9;color:#000;text-align:center;font-size:22pt;font-weight:bold;padding:8px;">خـطة التحضير اليومـية<br><span style="font-size:14pt;color:#000;font-weight:normal;">العام الدراسي 2026 / 2027 – الفصل الدراسي الأول</span></td></tr>
+${row('المادة الدراسية', subj, 'اسم المعلم', teacher, true)}
+${row('الوحدة / المحور / المجال', field, 'عنوان الدرس', lesson, true)}
+${row('الصف', grade, 'اليوم والتاريخ', date, true)}
+<tr><td style="border:1px solid #999;padding:4px 8px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;background-color:#F2F2F2;color:#000;font-weight:bold;width:12.5%;">نتاجات التعلم:</td><td colspan="3" style="border:1px solid #999;padding:4px 8px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;">${outcomes}</td></tr>
+${row('الكفايات الأساسية', compText, 'القيم الأساسية', valText, true)}
+${row('المصطلحات والمفاهيم الرئيسة', terms, 'الوسائل التعليمية', toolText, true)}
+${row('مصادر التعلم الرئيسة', mainSrc, 'مصادر التعلم المساندة (إن وجدت)', subSrc, true)}
+</table>
+<table style="width:100%;border-collapse:collapse;margin:8px auto 0;">
+<tr><td colspan="3" style="border:1px solid #999;padding:4px 8px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;background-color:#F2F2F2;color:#000;font-weight:bold;text-align:center;">التهيئة</td><td style="border:1px solid #999;padding:4px 8px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;background-color:#F2F2F2;color:#000;font-weight:bold;text-align:center;">الزمن</td></tr>
+<tr><td colspan="3" style="border:1px solid #999;padding:4px 8px;color:#000;">${currentIntro || ''}</td><td style="border:1px solid #999;padding:4px 8px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;text-align:center;">5د</td></tr>
+<tr><td style="border:1px solid #999;padding:4px 8px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;background-color:#F2F2F2;color:#000;font-weight:bold;">أهداف التعلم : يتوقع من الطالب في نهاية الحصة أن:</td><td style="border:1px solid #999;padding:4px 8px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;background-color:#F2F2F2;color:#000;font-weight:bold;">أنشطة التعليم والتعلم</td><td style="border:1px solid #999;padding:4px 8px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;background-color:#F2F2F2;color:#000;font-weight:bold;">التقويم البنائي</td><td style="border:1px solid #999;padding:4px 8px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;background-color:#F2F2F2;color:#000;font-weight:bold;">الزمن</td></tr>
+${currentExecution ? currentExecution.map(e => `<tr><td style="border:1px solid #999;padding:4px 8px;color:#000;">${e.objectives.replace(/\n/g,'<br>')}</td><td style="border:1px solid #999;padding:4px 8px;color:#000;">${e.activities.replace(/\n/g,'<br>')}</td><td style="border:1px solid #999;padding:4px 8px;color:#000;">${e.assessment}</td><td style="border:1px solid #999;padding:4px 8px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;text-align:center;">${e.time}</td></tr>`).join('') : '<tr><td style="border:1px solid #999;padding:4px 8px;color:#000;"></td><td style="border:1px solid #999;padding:4px 8px;color:#000;"></td><td style="border:1px solid #999;padding:4px 8px;color:#000;"></td><td style="border:1px solid #999;padding:4px 8px;color:#000;"></td></tr>'}
+<tr><td colspan="3" style="border:1px solid #999;padding:4px 8px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;background-color:#F2F2F2;color:#000;font-weight:bold;text-align:center;">الغلق الختامي</td><td style="border:1px solid #999;padding:4px 8px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;background-color:#F2F2F2;color:#000;font-weight:bold;text-align:center;">الزمن</td></tr>
+<tr><td colspan="3" style="border:1px solid #999;padding:4px 8px;color:#000;"></td><td style="border:1px solid #999;padding:4px 8px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;text-align:center;">5د</td></tr>
+<tr><td style="border:1px solid #999;padding:4px 8px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;background-color:#F2F2F2;color:#000;font-weight:bold;">الواجب</td><td colspan="3" style="border:1px solid #999;padding:4px 8px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;">حل واجب بوابة قطر للتعليم qeducation</td></tr>
+</table>
+<table style="width:100%;border-collapse:collapse;margin:8px auto 0;">
+<tr>
+<td rowspan="2" style="border:1px solid #999;padding:4px 8px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;background-color:#D9D9D9;color:#000;font-weight:bold;text-align:center;width:16%;vertical-align:middle;">المعايير المهنية للمعلمين</td>
+<td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;text-align:right;width:28%;">☐ التخطيط لتطوير أداء وتحصيل الطلبة.</td>
+<td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;text-align:right;width:28%;">☐ إشراك الطلبة في عملية التعلم وتطويرهم.</td>
+<td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;text-align:right;width:28%;">☐ توفير بيئة تعلم آمنة وداعمة ومثيرة.</td>
+</tr>
+<tr>
+<td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;text-align:right;">☐ تقييم تعلم الطلاب واستخدام بيانات التقييم.</td>
+<td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;text-align:right;">☐ إظهار ممارسات مهنية والمشاركة في التطوير.</td>
+<td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;text-align:right;">☐ الشراكة الفاعلة مع أولياء الأمور والمجتمع.</td>
+</tr>
+</table>
+<table style="width:100%;border-collapse:collapse;margin:8px auto 0;">
+<tr><td colspan="5" style="border:1px solid #999;padding:4px 8px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;background-color:#D9D9D9;color:#000;font-weight:bold;text-align:center;">إستراتيجيات التعلم المقترحة</td></tr>
+<tr><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;">☐ التعليم المباشر</td><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;">☐ الحوار والمناقشة</td><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;">☐ النمذجة</td><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;">☐ مخطط (فين)</td><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;">☐ محطات التعلم</td></tr>
+<tr><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;">☐ التعلم الذاتي</td><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;">☐ العصف الذهني</td><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;">☐ الألعاب التربوية</td><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;">☐ الخرائط الذهنية</td><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;">☐ سكامبر للتفكير الإبداعي</td></tr>
+<tr><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;">☐ التعلم الثنائي</td><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;">☐ حل المشكلات</td><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;">☐ الأنشطة الصورية</td><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;">☐ المشاريع</td><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;">☐ القبعات الست</td></tr>
+<tr><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;">☐ التعلم التعاوني</td><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;">☐ الاستكشاف والاستقصاء</td><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;">☐ تمثيل الأدوار</td><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;">☐ الأبحاث</td><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;">☐ الصفوف المقلوبة</td></tr>
+<tr><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;">☐ إستراتيجيات أخرى</td><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;">☐ شاهد دون ناقش</td><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;" colspan="3"></td></tr>
+</table>
+<table style="width:100%;border-collapse:collapse;margin:8px auto 0;table-layout:fixed;">
+<tr><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;background-color:#D9D9D9;color:#000;font-weight:bold;text-align:center;width:10%;">الشعبة</td><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;background-color:#D9D9D9;color:#000;font-weight:bold;text-align:center;width:10%;">اليوم</td><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;background-color:#D9D9D9;color:#000;font-weight:bold;text-align:center;width:12%;">التاريخ</td><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;background-color:#D9D9D9;color:#000;font-weight:bold;text-align:center;width:10%;">الحصة</td><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;background-color:#D9D9D9;color:#000;font-weight:bold;text-align:center;width:48%;">التأمل الذاتي للمعلم</td></tr>
+<tr><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;height:18px;">&nbsp;</td><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;height:18px;">&nbsp;</td><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;height:18px;">&nbsp;</td><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;height:18px;">&nbsp;</td><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;height:25px;">&nbsp;</td></tr>
+<tr><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;height:18px;">&nbsp;</td><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;height:18px;">&nbsp;</td><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;height:18px;">&nbsp;</td><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;height:18px;">&nbsp;</td><td style="border:1px solid #999;padding:3px 6px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;height:25px;">&nbsp;</td></tr>
+</table>
+<table style="width:100%;border-collapse:collapse;margin:8px auto 0;">
+<tr><td style="border:1px solid #999;padding:4px 8px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;background-color:#D9D9D9;color:#000;font-weight:bold;text-align:center;">تغيرات طرأت على الدرس بعد اعتماد المنسق ( إن وجدت )</td></tr>
+<tr><td style="border:1px solid #999;padding:4px 8px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;height:60px;">&nbsp;</td></tr>
+</table>
+<table style="width:100%;border-collapse:collapse;margin:8px auto 0;">
+<tr><td style="border:1px solid #999;padding:4px 8px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;background-color:#D9D9D9;color:#000;font-weight:bold;text-align:center;width:20%;">توقيع المنسق بالاعتماد</td><td style="border:1px solid #999;padding:4px 8px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;width:35%;height:30px;">&nbsp;</td><td style="border:1px solid #999;padding:4px 8px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;background-color:#D9D9D9;color:#000;font-weight:bold;text-align:center;width:15%;">اليوم والتاريخ</td><td style="border:1px solid #999;padding:4px 8px;font-family:'Sakkal Majalla',sans-serif;font-size:14pt;color:#000;width:30%;height:30px;">&nbsp;</td></tr>
+</table>
+</body></html>`;
+      const blob = new Blob(['\ufeff' + html], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'خطة_التحضير_اليومية.doc';
+      document.body.appendChild(a); a.click();
+      document.body.removeChild(a); URL.revokeObjectURL(url);
+    };
+
+    // Initial preview and multi-select dropdowns
+    buildStratDropdown();
+    renderStratTags();
+    buildToolDropdown();
+    renderToolTags();
+    buildCompDropdown();
+    renderCompTags();
+    buildValueDropdown();
+    renderValueTags();
+    updatePreview();
+
+    // (Moved to teaching mode init: sections 7-8 are now handled in initTeachingMode())
+
+    // ============================
+    // 9. TEACHING MODE — PHASE MAP
+    // ============================
+    const PHASE_MAP = [
+      { id: 'tahiya',   name: 'التهيئة الحافزة',        slides: [1,2],   duration: 5,  status: 'complete', desc: 'عرض المقطع التربوي — الصدق والأمانة' },
+      { id: 'ahdaf',    name: 'عرض أهداف الدرس',         slides: [3],     duration: 2,  status: 'complete', desc: 'الأهداف معروضة على الشاشة' },
+      { id: 'qiraa',    name: 'القراءة النموذجية',        slides: [4,5,6,7], duration: 10, status: 'active',   desc: 'قراءة الحديث — شرح المفردات' },
+      { id: 'nashaat',  name: 'النشاط الجماعي',          slides: [8],     duration: 7,  status: 'upcoming', desc: 'تعليمات النشاط — مجموعات العمل' },
+      { id: 'luba',     name: 'لعبة المطابقة',           slides: [9],     duration: 5,  status: 'upcoming', desc: 'مسابقة تفاعلية — تعلم تعاوني' },
+      { id: 'taqwim',   name: 'التقويم الختامي',          slides: [10,11], duration: 5,  status: 'upcoming', desc: 'أسئلة التقويم — التغذية الراجعة' }
+    ];
+
+    // ============================
+    // 10. SAMPLE SLIDES DATA
+    // ============================
+    const SAMPLE_SLIDES = [
+      { type: 'quran', title: 'البر والإثم', content: '﴿يَا أَيُّهَا النَّاسُ اتَّقُوا رَبَّكُمُ الَّذِي خَلَقَكُم مِّن نَّفْسٍ وَاحِدَةٍ﴾', subtitle: 'النساء: ١', footer: 'التربية الإسلامية — الصفوف: السابع والثامن والتاسع' },
+      { type: 'standard', title: 'أهداف الدرس', items: ['أن يعرف الطالب مفهوم البر والإثم', 'أن يستنبط الطالب قيم الحديث الشريف', 'أن يميز الطالب بين صور البر والإثم', 'أن يطبق الطالب السلوكات الإيمانية في حياته'], footer: 'الأهداف السلوكية — نواتج التعلم' },
+      { type: 'standard', title: 'المفردات الأساسية', items: ['البر: الإيمان والعمل الصالح والإحسان', 'الإثم: المعصية والذنب وما حاك في النفس', 'التقوى: الوقاية من عذاب الله بفعل الأوامر وترك النواهي', 'البر والتقوى: مفهومان متكاملان في الإسلام'], footer: 'المصطلحات الشرعية — التمهيد للموضوع' },
+      { type: 'quran', title: 'حديث البر والإثم', content: 'عن النواس بن سمعان رضي الله عنه عن النبي ﷺ قال: "البر حسن الخلق، والإثم ما حاك في نفسك وكرهت أن يطلع عليه الناس"', subtitle: 'رواه مسلم', footer: 'النص النبوي الشريف — مصدر التشريع' },
+      { type: 'standard', title: 'شرح الحديث', items: ['البر حسن الخلق: يشمل التعامل الحسن مع الناس جميعاً', 'الإثم ما حاك في النفس: هو ما شعرت فيه بالريبة', 'كرهت أن يطلع عليه الناس: دليل على أن المؤمن يستحي من ربه', 'الحديث يربط بين الأخلاق الظاهرة والباطنة'], footer: 'تحليل الحديث — الدروس المستفادة' },
+      { type: 'standard', title: 'القيم المستفادة', items: ['الصدق في القول والعمل', 'الأمانة يؤديها صاحبها لمن ائتمنه', 'الحياء شعبة من الإيمان', 'حب الخير للناس من البر', 'التقوى أساس قبول الأعمال'], footer: 'القيم التربوية — الهوية الإسلامية' },
+      { type: 'standard', title: 'تطبيقات سلوكية', items: ['البر في العمل: الإتقان والإخلاص', 'البر مع الوالدين: الطاعة والاحترام', 'البر مع الجيران: الإحسان والعفو', 'الإثم: الغيبة والنميمة والكذب'], footer: 'الدمج القيمي — التطبيق العملي' },
+      { type: 'activity', title: 'النشاط الجماعي', items: ['المجموعة الأولى: استخراج صور البر من الحديث', 'المجموعة الثانية: استخراج صور الإثم من الحديث', 'المجموعة الثالثة: تطبيق قاعدة "البر حسن الخلق" في مواقف', 'الزمن: ٧ دقائق — ثم عرض النتائج'], footer: 'التعلم التعاوني — استراتيجية المجموعات' },
+      { type: 'activity', title: 'لعبة المطابقة', items: ['صل كل مفهوم بالصورة المناسبة:', 'البر ← حسن الخلق مع الآخرين', 'الإثم ← ما حاك في النفس', 'التقوى ← فعل الأوامر واجتناب النواهي', 'زمن اللعبة: ٥ دقائق'], footer: 'التعلم باللعب — التقويم البنائي' },
+      { type: 'standard', title: 'التقويم الختامي', items: ['السؤال الأول: عرّف البر والإثم بأسلوبك', 'السؤال الثاني: اذكر ثلاثة تطبيقات للبر', 'السؤال الثالث: كيف تفرق بين الحلال والحرام؟', 'السؤال الرابع: اكتب موقفاً عملياً يجمع البر والتقوى'], footer: 'أسئلة التقويم — التغذية الراجعة' },
+      { type: 'quran', title: 'ختاماً', content: '﴿وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ ۖ وَلَا تَعَاوَنُوا عَلَى الْإِثْمِ وَالْعُدْوَانِ﴾', subtitle: 'المائدة: ٢', footer: 'اللهم اجعلنا من الأبرار المتقين — صدق الله العظيم' }
+    ];
+
+    // ============================
+    // 11. TEACHING MODE STATE
+    // ============================
+    let currentSlide = 1;
+    let totalSlides = SAMPLE_SLIDES.length;
+    let currentPhaseIndex = 2; // qiraa is active (index 2)
+    let activeSlideFile = null;
+    let teachTimerSeconds = PHASE_MAP[2].duration * 60;
+    let teachTimerRunning = true;
+    let teachTimerInterval = null;
+    let isBoardMode = false;
+    let isWheelSpinning = false;
+
+    // ============================
+    // 12. RENDER SLIDE
+    // ============================
+    function renderSlide(index) {
+      const container = document.getElementById('slideContent');
+      const s = SAMPLE_SLIDES[index - 1];
+      if (!s) return;
+
+      let html = '';
+      const num = `<span class="slide-number">${toArabicNum(index)} / ${toArabicNum(totalSlides)}</span>`;
+
+      if (s.type === 'quran') {
+        html = `<div class="sample-slide quran-slide">
+          <div style="margin-bottom:0.5rem;"><i class="fas fa-mosque" style="color:#e8d5a3;font-size:1.5rem;opacity:0.5;"></i></div>
+          <h2>${s.title}</h2>
+          <div class="ayah">${s.content}</div>
+          <p style="margin-top:0.5rem;font-size:0.8rem;opacity:0.7;">${s.subtitle}</p>
+          <p style="margin-top:0.3rem;font-size:0.65rem;opacity:0.4;">${s.footer}</p>
+          ${num}
+        </div>`;
+      } else if (s.type === 'activity') {
+        html = `<div class="sample-slide activity-slide">
+          <div style="margin-bottom:0.3rem;"><i class="fas fa-users" style="color:#EE9B00;font-size:1.2rem;"></i></div>
+          <h2>${s.title}</h2>
+          <ul style="margin-top:0.3rem;">${s.items.map(i => `<li style="font-size:0.8rem;margin:0.15rem 0;">${i}</li>`).join('')}</ul>
+          <p style="margin-top:0.5rem;font-size:0.65rem;opacity:0.5;">${s.footer}</p>
+          ${num}
+        </div>`;
+      } else {
+        html = `<div class="sample-slide standard-slide">
+          <h2>${s.title}</h2>
+          <ul>${s.items.map(i => `<li style="font-size:0.8rem;margin:0.2rem 0;">${i}</li>`).join('')}</ul>
+          <p style="margin-top:0.5rem;font-size:0.65rem;opacity:0.5;">${s.footer}</p>
+          ${num}
+        </div>`;
+      }
+
+      container.innerHTML = html;
+      document.getElementById('currentSlideNum').textContent = toArabicNum(index);
+      document.getElementById('totalSlidesNum').textContent = toArabicNum(totalSlides);
+      document.getElementById('teachSlideInfo').textContent = 'الشريحة ' + toArabicNum(index) + '/' + toArabicNum(totalSlides);
+
+      // Highlight active phase
+      updatePhaseHighlights();
+    }
+
+    // ============================
+    // 13. SLIDE NAVIGATION
+    // ============================
+    window.nextSlide = function() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        renderSlide(currentSlide);
+        tryAutoPhaseActivate();
+      }
+    };
+
+    window.prevSlide = function() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        renderSlide(currentSlide);
+        tryAutoPhaseActivate();
+      }
+    };
+
+    window.goToSlide = function(n) {
+      if (n >= 1 && n <= totalSlides) {
+        currentSlide = n;
+        renderSlide(currentSlide);
+        tryAutoPhaseActivate();
+      }
+    };
+
+    // ============================
+    // 14. PHASE MANAGEMENT
+    // ============================
+    function tryAutoPhaseActivate() {
+      for (let i = 0; i < PHASE_MAP.length; i++) {
+        const p = PHASE_MAP[i];
+        if (currentSlide >= p.slides[0] && currentSlide <= p.slides[p.slides.length - 1]) {
+          if (i !== currentPhaseIndex) {
+            activatePhase(i);
+          }
+          break;
+        }
+      }
+    }
+
+    function activatePhase(index) {
+      const p = PHASE_MAP[index];
+      if (!p) return;
+      currentPhaseIndex = index;
+
+      // Update statuses
+      PHASE_MAP.forEach((ph, i) => {
+        if (i < index) ph.status = 'complete';
+        else if (i === index) ph.status = 'active';
+        else ph.status = 'upcoming';
+      });
+
+      // Update timer
+      teachTimerSeconds = p.duration * 60;
+      teachTimerRunning = true;
+      document.getElementById('teachPauseIcon').className = 'fas fa-pause text-xs';
+      document.getElementById('teachPauseLabel').textContent = 'إيقاف';
+      document.getElementById('phaseName').textContent = p.name;
+      updateTeachTimerDisplay();
+      renderPhaseTimeline();
+
+      // Navigate to first slide of phase
+      if (p.slides.length > 0 && currentSlide !== p.slides[0]) {
+        currentSlide = p.slides[0];
+        renderSlide(currentSlide);
+      }
+    }
+
+    function renderPhaseTimeline() {
+      const container = document.getElementById('phaseTimeline');
+      container.innerHTML = PHASE_MAP.map((p, i) => {
+        const statusClass = p.status;
+        const isActive = p.status === 'active';
+        const icons = { complete: 'fa-check', active: 'fa-play', upcoming: 'fa-clock' };
+        const labels = { complete: 'مكتمل', active: 'نشط الآن', upcoming: 'التالي' };
+        const slideRange = p.slides.length === 1 ? `شريحة ${toArabicNum(p.slides[0])}` : `${toArabicNum(p.slides[0])}-${toArabicNum(p.slides[p.slides.length-1])}`;
+        return `<div class="phase-item ${statusClass}" onclick="activatePhase(${i})">
+          <div class="phase-indicator"><i class="fas ${icons[p.status]}"></i></div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="font-tajawal font-bold ${isActive ? 'text-[#8A1538]' : 'text-gray-600'}" style="font-size:0.72rem;">${p.name}</span>
+              <span class="phase-range">${slideRange}</span>
+            </div>
+            <p class="text-gray-400" style="font-size:0.6rem;">${p.desc} — ${p.duration} د</p>
+          </div>
+          <span class="font-tajawal ${isActive ? 'text-[#EE9B00]' : p.status === 'complete' ? 'text-green-500' : 'text-gray-400'}" style="font-size:0.6rem;">${labels[p.status]}${isActive ? ' <span class="w-1 h-1 rounded-full bg-[#EE9B00] inline-block animate-pulse"></span>' : ''}</span>
+        </div>`;
+      }).join('');
+    }
+
+    function updatePhaseHighlights() {
+      document.querySelectorAll('.phase-item').forEach((el, i) => {
+        const p = PHASE_MAP[i];
+        if (!p) return;
+        const inRange = currentSlide >= p.slides[0] && currentSlide <= p.slides[p.slides.length - 1];
+        el.style.borderColor = inRange && p.status !== 'upcoming' ? '#EE9B00' : 'transparent';
+        el.style.background = inRange && p.status !== 'upcoming' ? 'rgba(238,155,0,0.06)' : '';
+      });
+    }
+
+    // ============================
+    // 15. TEACHING TIMER
+    // ============================
+    function updateTeachTimerDisplay() {
+      const m = Math.floor(teachTimerSeconds / 60);
+      const s = teachTimerSeconds % 60;
+      const el = document.getElementById('phaseTimerDisplay');
+      el.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      el.classList.toggle('warning', teachTimerSeconds <= 60);
+    }
+
+    function teachTimerTick() {
+      if (!teachTimerRunning) return;
+      if (teachTimerSeconds > 0) {
+        teachTimerSeconds--;
+        updateTeachTimerDisplay();
+        if (teachTimerSeconds === 60) playBeep();
+        if (teachTimerSeconds === 10) playBeep();
+        if (teachTimerSeconds === 0) { playBeep(); setTimeout(() => playBeep(), 300); }
+      } else {
+        if (teachTimerInterval) clearInterval(teachTimerInterval);
+      }
+    }
+
+    function startTeachTimer() {
+      if (teachTimerInterval) clearInterval(teachTimerInterval);
+      teachTimerInterval = setInterval(teachTimerTick, 1000);
+    }
+
+    window.teachToggleTimer = function() {
+      teachTimerRunning = !teachTimerRunning;
+      document.getElementById('teachPauseIcon').className = teachTimerRunning ? 'fas fa-pause text-xs' : 'fas fa-play text-xs';
+      document.getElementById('teachPauseLabel').textContent = teachTimerRunning ? 'إيقاف' : 'استئناف';
+    };
+
+    window.teachAddMinute = function() {
+      teachTimerSeconds += 60;
+      updateTeachTimerDisplay();
+    };
+
+    window.teachResetTimer = function() {
+      const p = PHASE_MAP[currentPhaseIndex];
+      if (p) teachTimerSeconds = p.duration * 60;
+      teachTimerRunning = true;
+      document.getElementById('teachPauseIcon').className = 'fas fa-pause text-xs';
+      document.getElementById('teachPauseLabel').textContent = 'إيقاف';
+      updateTeachTimerDisplay();
+    };
+
+    // ============================
+    // 10. AI CONTENT GENERATOR (Qatar Curriculum)
+    // ============================
+    const AI_CURRICULUM = {
+      'المجال الأول: القرآن الكريم': {
+        'سورة مريم (51-98) (تلاوة وتجويد)': {
+          outcomes: 'يتلو الطالب الآيات من سورة مريم (51-98) تلاوة صحيحة مع تطبيق أحكام التجويد\nيفسر الطالب معاني المفردات القرآنية في الآيات\nيستنبط الطالب الدروس والعبر من قصة مريم عليها السلام',
+          values: [0, 3],
+          competencies: [0, 1],
+          terms: 'التجويد، المد المتصل، المد العارض للسكون، وقف القرآن، السكت',
+          strategies: [0, 1, 2, 6, 10],
+          tools: [0, 2, 4, 5],
+          mainSrc: 'الكتاب المدرسي',
+          subSrc: 'مصحف التجويد الملون، تطبيق القرآن الكريم التفاعلي، بطاقات أحكام التجويد',
+          execution: [
+            { objectives: 'يتعرف على أحكام المد المتصل والمد العارض للسكون', activities: 'التمهيد: يستمع الطلاب لتلاوة نموذجية مع التركيز على أحكام المد\nالعرض: يشرح المعلم أحكام المد على السبورة مع الأمثلة', assessment: 'أسئلة شفوية: وضح حكم المد في الكلمات الآتية', time: '10د' },
+            { objectives: 'يطبق أحكام التجويد في التلاوة', activities: 'التطبيق: يقسم الطلاب إلى مجموعات للقراءة التطبيقية\nاستخدام بطاقات أحكام التجويد لتصنيف المواضع', assessment: 'بطاقة ملاحظة الأداء القرائي لكل مجموعة', time: '15د' },
+            { objectives: 'يستنبط الدروس والعبر من قصة مريم', activities: 'التفكير الناقد: يناقش الطلاب الدروس المستفادة من قصة مريم\nالربط بالواقع: يكتب الطلاب موقفاً يعكس الصبر والتوكل', assessment: 'ورقة عمل: استخرج ثلاثة دروس من قصة مريم', time: '10د' }
+          ]
+        },
+        'المد اللازم والمد العارض للسكون': {
+          outcomes: 'يميز الطالب بين المد اللازم والمد العارض للسكون\nيحدد الطالب أنواع المد اللازم (الكلمي والحرفي)\nيطبق الطالب أحكام المدين في التلاوة القرآنية',
+          values: [0, 2],
+          competencies: [0, 1, 3],
+          terms: 'المد اللازم، المد العارض للسكون، المد الكلمي، المد الحرفي، السكون العارض',
+          strategies: [0, 1, 8, 9, 14],
+          tools: [0, 2, 4, 5, 6],
+          mainSrc: 'الكتاب المدرسي',
+          subSrc: 'جداول توضيحية لأنواع المد، تسجيلات صوتية لنماذج التلاوة، تطبيق تفاعلي للتجويد',
+          execution: [
+            { objectives: 'يميز بين أنواع المدود', activities: 'التمهيد: مراجعة سريعة لأنواع المدود المدروسة\nالعرض: يشرح المعلم الفرق بين المد اللازم والمد العارض باستخدام الخرائط الذهنية', assessment: 'سؤال: أذكر الفرق بين المد اللازم والمد العارض', time: '10د' },
+            { objectives: 'يصنف أمثلة المدود حسب نوعها', activities: 'التطبيق: يوزع المعلم بطاقات تحتوي على كلمات قرآنية\nيصنف الطلاب الأمثلة في مجموعات', assessment: 'تصنيف الأمثلة في جدول: مد لازم / مد عارض', time: '15د' },
+            { objectives: 'يطبق حكم المد في التلاوة', activities: 'القراءة التطبيقية: يتلو الطلاب آيات تحتوي على المدود\nتصحيح الأداء: يوجه المعلم الأخطاء', assessment: 'تقييم التلاوة الفردية باستخدام بطاقة ملاحظة', time: '10د' }
+          ]
+        },
+        'سورة الطلاق (حفظ)': {
+          outcomes: 'يحفظ الطالب سورة الطلاق حفظاً متقناً\nيفسر الطالب معاني آيات سورة الطلاق\nيستنبط الطالب أحكام الطلاق والعدة من السورة',
+          values: [0, 1, 4],
+          competencies: [0, 1, 5],
+          terms: 'الطلاق، العدة، الإحصاء، المسكن، النفقة، الحسبان',
+          strategies: [0, 1, 2, 12, 17],
+          tools: [0, 2, 4, 5],
+          mainSrc: 'الكتاب المدرسي',
+          subSrc: 'تسجيلات الشيخ الحصري، تطبيق الحفظ التفاعلي، مصحف المعلم',
+          execution: [
+            { objectives: 'يفهم معاني آيات سورة الطلاق', activities: 'التمهيد: يتحدث المعلم عن أهمية الأسرة في الإسلام\nالقراءة: يقرأ الآيات مع التفسير الموجز', assessment: 'أسئلة فهم: ماذا تعني العدة؟ كم عدة المطلقة؟', time: '10د' },
+            { objectives: 'يحفظ الآيات حفظاً متقناً', activities: 'التكرار: يكرر الطلاب الآيات بشكل فردي وجماعي\nالتعلم التعاوني: يستمع الطلاب لبعضهم البعض', assessment: 'التسميع: يسمع كل طالب الآيات المحفوظة', time: '15د' },
+            { objectives: 'يستنبط الأحكام الشرعية من السورة', activities: 'التحليل: يناقش الطلاب أحكام الطلاق والعدة المستفادة\nالربط بالواقع: يذكر الطلاب أهمية الحفاظ على الأسرة', assessment: 'ورقة عمل: استخرج ثلاثة أحكام من سورة الطلاق', time: '10د' }
+          ]
+        }
+      },
+      'المجال الثاني: الحديث النبوي الشريف': {
+        'البرّ والإثم (شرح وحفظ)': {
+          outcomes: 'يحفظ الطالب حديث البر والإثم حفظاً متقناً\nيفسر الطالب معاني مفردات الحديث الشريف\nيستنبط الطالب صور البر والإثم من الحديث',
+          values: [0, 2, 4],
+          competencies: [0, 1, 4],
+          terms: 'البر، الإثم، التقوى، حسن الخلق، حاك في النفس',
+          strategies: [0, 1, 2, 6, 10],
+          tools: [0, 2, 4, 5],
+          mainSrc: 'الكتاب المدرسي',
+          subSrc: 'بطاقات العمل، نص الحديث مكتوباً بخط واضح، فيديو شرح الحديث',
+          execution: [
+            { objectives: 'يحفظ الحديث الشريف ويفهم معناه', activities: 'التمهيد: يطرح المعلم سؤالاً عن معنى البر والإثم\nالعرض: يقرأ الحديث ويشرح المفردات', assessment: 'سؤال: ما معنى البر؟ وما معنى الإثم؟', time: '10د' },
+            { objectives: 'يصنف صور البر والإثم من الحديث', activities: 'التطبيق: يقسم الطلاب إلى مجموعات\nالمجموعة الأولى: تستخرج صور البر\nالمجموعة الثانية: تستخرج صور الإثم', assessment: 'عرض نتائج المجموعات والمناقشة', time: '15د' },
+            { objectives: 'يستنبط أثر تطبيق البر في الحياة', activities: 'التفكير الناقد: يناقش الطلاب أثر البر على الفرد والمجتمع\nالربط بالواقع: يكتب كل طالب موقفاً يعكس البر في حياته', assessment: 'ورقة عمل: اكتب ثلاثة آثار للبر في المجتمع', time: '10د' }
+          ]
+        },
+        'فضل حسن الخلق (شرح وحفظ)': {
+          outcomes: 'يحفظ الطالب حديث حسن الخلق حفظاً متقناً\nيفسر الطالب معاني الحديث الشريف\nيستنبط الطالب آثار حسن الخلق على الفرد والمجتمع',
+          values: [0, 2, 3],
+          competencies: [0, 1, 4],
+          terms: 'حسن الخلق، التقوى، الإيمان، المداراة، الرحمة',
+          strategies: [0, 1, 2, 6, 10],
+          tools: [0, 2, 4, 5],
+          mainSrc: 'الكتاب المدرسي',
+          subSrc: 'قصة عن حسن الخلق، أنشطة تفاعلية، بطاقات قيمية',
+          execution: [
+            { objectives: 'يفهم معنى حسن الخلق وأهميته', activities: 'التمهيد: يعرض المعلم قصة عن حسن الخلق\nالعرض: يقرأ الحديث ويشرح المفردات', assessment: 'أسئلة مناقشة: لماذا حث الإسلام على حسن الخلق؟', time: '10د' },
+            { objectives: 'يصنف آثار حسن الخلق حسب مجالاتها', activities: 'التطبيق: يقسم الطلاب إلى مجموعات\nالمجموعة الأولى: آثار حسن الخلق على الفرد\nالمجموعة الثانية: آثار حسن الخلق على المجتمع', assessment: 'عرض نتائج المجموعات في جدول', time: '15د' },
+            { objectives: 'يستنبط أثر حسن الخلق في بناء المجتمع', activities: 'التفكير الناقد: يناقش الطلاب علاقة حسن الخلق بالتقوى والإيمان\nالربط بالواقع: يكتب الطلاب موقفاً يعكس حسن الخلق', assessment: 'ورقة عمل: اكتب ثلاثة آثار لحسن الخلق على المجتمع', time: '10د' }
+          ]
+        }
+      },
+      'المجال الثالث: العقيدة الإسلامية': {
+        'الشرك': {
+          outcomes: 'يعرف الطالب مفهوم الشرك في العقيدة الإسلامية\nيميز الطالب بين أنواع الشرك (الأكبر والأصغر)\nيستنبط الطالب خطورة الشرك ووسائل الوقاية منه',
+          values: [0, 1, 4],
+          competencies: [0, 1, 6],
+          terms: 'الشرك، التوحيد، العقيدة، الشرك الأكبر، الشرك الأصغر، الرياء',
+          strategies: [0, 1, 2, 6, 10],
+          tools: [0, 2, 4, 5],
+          mainSrc: 'الكتاب المدرسي',
+          subSrc: 'خرائط مفاهيمية، بطاقات تصنيف أنواع الشرك، فيديو تعليمي',
+          execution: [
+            { objectives: 'يعرف مفهوم الشرك وأنواعه', activities: 'التمهيد: يسأل المعلم عن أهمية التوحيد\nالعرض: يشرح مفهوم الشرك وأنواعه مع الأمثلة', assessment: 'سؤال: عرف الشرك واذكر أنواعه', time: '10د' },
+            { objectives: 'يميز بين الشرك الأكبر والشرك الأصغر', activities: 'التطبيق: يقسم الطلاب مجموعات لتصنيف صور الشرك\nاستخدام بطاقات التصنيف لكل نوع', assessment: 'بطاقات تصنيف: ضع كل صورة في مكانها', time: '15د' },
+            { objectives: 'يستنبط وسائل الوقاية من الشرك', activities: 'التفكير الناقد: يناقش الطلاب كيف نحمي أنفسنا من الشرك\nالربط بالواقع: تطبيقات عملية في الحياة اليومية', assessment: 'ورقة عمل: اكتب ثلاث وسائل للوقاية من الشرك', time: '10د' }
+          ]
+        }
+      },
+      'المجال الرابع: الفقه الإسلامي': {
+        'مشروعية الزكاة وأحكامها': {
+          outcomes: 'يشرح الطالب مفهوم الزكاة وحكمها في الإسلام\nيحدد الطالب شروط وجوب الزكاة\nيميز الطالب بين الزكاة والصدقة ويستنبط مقاصدها',
+          values: [0, 2, 4],
+          competencies: [0, 1, 5],
+          terms: 'الزكاة، النصاب، الحول، الغارمين، ابن السبيل، المصارف',
+          strategies: [0, 1, 2, 6, 10],
+          tools: [0, 2, 4, 5],
+          mainSrc: 'الكتاب المدرسي',
+          subSrc: 'جداول حساب الزكاة، نشرات توعوية، تطبيق حاسبة الزكاة',
+          execution: [
+            { objectives: 'يفهم مفهوم الزكاة وحكمها', activities: 'التمهيد: يذكر المعلم فضل الزكاة وأثرها الاجتماعي\nالعرض: يشرح مفهوم الزكاة وشروط وجوبها', assessment: 'أسئلة: ما حكم الزكاة؟ ما شروط وجوبها؟', time: '10د' },
+            { objectives: 'يصنف مصارف الزكاة الثمانية', activities: 'التطبيق: يقسم الطلاب إلى مجموعات\nكل مجموعة تبحث في مصرف من مصارف الزكاة', assessment: 'عرض نتائج المجموعات ومناقشتها', time: '15د' },
+            { objectives: 'يستنبط مقاصد الزكاة في المجتمع', activities: 'التفكير الناقد: يناقش الطلاب أثر الزكاة في التكافل الاجتماعي\nالربط بالواقع: أمثلة على مشاريع الزكاة المعاصرة', assessment: 'ورقة عمل: اكتب ثلاثة مقاصد للزكاة في الإسلام', time: '10د' }
+          ]
+        },
+        'الأموال التي تجب فيها الزكاة': {
+          outcomes: 'يحدد الطالب الأموال التي تجب فيها الزكاة\nيفرق الطالب بين زكاة النقدين وزكاة الزروع والثمار\nيحسب الطالب مقدار الزكاة الواجبة في كل نوع',
+          values: [0, 4],
+          competencies: [0, 2, 6],
+          terms: 'النصاب، الذهب والفضة، الزروع والثمار، عروض التجارة، بهيمة الأنعام',
+          strategies: [0, 1, 2, 6, 10],
+          tools: [0, 2, 4, 5],
+          mainSrc: 'الكتاب المدرسي',
+          subSrc: 'جداول توضيحية لأنصبة الزكاة، تطبيق حاسبة الزكاة، بطاقات تدريبية',
+          execution: [
+            { objectives: 'يحدد الأموال التي تجب فيها الزكاة', activities: 'التمهيد: يراجع المعلم مفهوم الزكاة وشروطها\nالعرض: يشرح أنواع الأموال الزكوية', assessment: 'أسئلة: ما الأموال التي تجب فيها الزكاة؟', time: '10د' },
+            { objectives: 'يحسب نصاب الزكاة لكل نوع', activities: 'التطبيق: يقسم الطلاب مجموعات لحساب نصاب الذهب والفضة والزروع\nاستخدام تطبيق حاسبة الزكاة', assessment: 'مسائل حسابية: احسب زكاة المبلغ التالي', time: '15د' },
+            { objectives: 'يطبق حسابات الزكاة على أمثلة واقعية', activities: 'التفكير الناقد: يناقش الطلاب حالات زكوية متنوعة\nالربط بالواقع: زكاة المال المدخر والراتب الشهري', assessment: 'ورقة عمل: مسائل زكوية شاملة', time: '10د' }
+          ]
+        }
+      },
+      'المجال الخامس: السيرة النبوية والبحوث': {
+        'يوم حنين (8 هـ)': {
+          outcomes: 'يسرد الطالب أحداث غزوة حنين بتسلسل تاريخي\nيحلل الطالب أسباب ونتائج الغزوة\nيستنبط الطالب الدروس والعبر من الغزوة',
+          values: [0, 1, 3],
+          competencies: [0, 3, 5],
+          terms: 'السرية، الغزوة، الفتح، الهجرة، حنين، الطائف',
+          strategies: [0, 1, 2, 6, 10],
+          tools: [0, 2, 4, 5],
+          mainSrc: 'الكتاب المدرسي',
+          subSrc: 'خريطة توضح مسار الغزوة، فيديو وثائقي، بطاقات أحداث زمنية',
+          execution: [
+            { objectives: 'يعرف أسباب غزوة حنين', activities: 'التمهيد: يربط المعلم بفتح مكة وما تلاه من أحداث\nالعرض: يشرح أسباب الغزوة على الخريطة', assessment: 'سؤال: ما أسباب غزوة حنين؟', time: '10د' },
+            { objectives: 'يسرد أحداث الغزوة بتسلسل تاريخي', activities: 'التطبيق: يقسم الطلاب مجموعات لكل مجموعة جزء من الأحداث\nترتيب البطاقات الزمنية حسب التسلسل', assessment: 'بطاقة أحداث: رتب الأحداث حسب تسلسلها التاريخي', time: '15د' },
+            { objectives: 'يستنبط الدروس والعبر من الغزوة', activities: 'التفكير الناقد: يناقش الطلاب أسباب النصر بعد الهزيمة\nالربط بالواقع: كيف نطبق هذه الدروس اليوم', assessment: 'ورقة عمل: استخرج ثلاثة دروس من غزوة حنين', time: '10د' }
+          ]
+        }
+      },
+      'المجال السادس: الآداب والأخلاق الإسلامية': {
+        'التفاؤل وحسن الظن بالله تعالى': {
+          outcomes: 'يعرف الطالب مفهوم التفاؤل وحسن الظن بالله\nيميز الطالب بين التفاؤل والتشاؤم\nيستنبط الطالب أثر التفاؤل على النفس والمجتمع',
+          values: [0, 2, 3],
+          competencies: [0, 3, 4],
+          terms: 'التفاؤل، حسن الظن، التوكل، الصبر، اليأس، القنوط',
+          strategies: [0, 1, 2, 6, 10],
+          tools: [0, 2, 4, 5],
+          mainSrc: 'الكتاب المدرسي',
+          subSrc: 'قصص عن التفاؤل، بطاقات تحفيزية، فيديو قصصي',
+          execution: [
+            { objectives: 'يفهم مفهوم التفاؤل وحسن الظن بالله', activities: 'التمهيد: يعرض المعلم قصة تحفيزية عن التفاؤل\nالعرض: يشرح مفهوم التفاؤل وحسن الظن بالله', assessment: 'سؤال: ما الفرق بين التفاؤل والتشاؤم؟', time: '10د' },
+            { objectives: 'يصنف آثار التفاؤل على الفرد والمجتمع', activities: 'التطبيق: يقسم الطلاب إلى مجموعات\nالمجموعة الأولى: آثار التفاؤل على الفرد\nالمجموعة الثانية: آثار التفاؤل على المجتمع', assessment: 'عرض نتائج المجموعات في جدول', time: '15د' },
+            { objectives: 'يستنبط العلاقة بين التفاؤل والتوكل على الله', activities: 'التفكير الناقد: يناقش الطلاب العلاقة بين التفاؤل والتوكل\nالربط بالواقع: يكتب الطلاب خطة لتعزيز التفاؤل في حياتهم', assessment: 'ورقة عمل: اكتب ثلاثة آثار للتفاؤل على المجتمع', time: '10د' }
+          ]
+        }
+      }
+    };
+
+    const FIELD_DEFAULTS = {
+      'المجال الأول: القرآن الكريم': { values: [0, 3], competencies: [0, 1], terms: 'التجويد، أحكام التلاوة، الوقف والابتداء', strategies: [0, 1, 2, 6], tools: [0, 2, 4, 5] },
+      'المجال الثاني: الحديث النبوي الشريف': { values: [0, 2, 4], competencies: [0, 1, 4], terms: 'السند، المتن، الراوي، الشرح', strategies: [0, 1, 2, 6, 10], tools: [0, 2, 4, 5] },
+      'المجال الثالث: العقيدة الإسلامية': { values: [0, 1, 4], competencies: [0, 1, 6], terms: 'التوحيد، العقيدة، الإيمان، اليقين', strategies: [0, 1, 2, 6, 10], tools: [0, 2, 4, 5] },
+      'المجال الرابع: الفقه الإسلامي': { values: [0, 4], competencies: [0, 2, 6], terms: 'الفقه، الأحكام، الواجب، الحرام، المكروه', strategies: [0, 1, 2, 6, 10], tools: [0, 2, 4, 5] },
+      'المجال الخامس: السيرة النبوية والبحوث': { values: [0, 1, 3], competencies: [0, 3, 5], terms: 'السيرة، الغزوة، الهجرة، العبر', strategies: [0, 1, 2, 6, 10], tools: [0, 2, 4, 5] },
+      'المجال السادس: الآداب والأخلاق الإسلامية': { values: [0, 2, 3], competencies: [0, 3, 4], terms: 'الأخلاق، الآداب، القيم، السلوك', strategies: [0, 1, 2, 6, 10], tools: [0, 2, 4, 5] }
+    };
+
+    // Textbook PDF upload and extraction
+    var textbookContent = '';
+    window.loadTextbook = function(input) {
+      var file = input.files && input.files[0];
+      if (!file) return;
+      var status = document.getElementById('textbookStatus');
+      var section = document.getElementById('textbookSection');
+      var ta = document.getElementById('textbookText');
+      status.textContent = 'جاري قراءة PDF...';
+      section.style.display = 'block';
+      ta.value = '';
+
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        var data = new Uint8Array(e.target.result);
+        pdfjsLib.getDocument({ data: data }).promise.then(function(pdf) {
+          var totalPages = pdf.numPages;
+          status.textContent = '0 / ' + totalPages + ' صفحات';
+          var fullText = '';
+          var pagePromises = [];
+          for (var i = 1; i <= totalPages; i++) {
+            pagePromises.push(pdf.getPage(i).then(function(page) {
+              return page.getTextContent().then(function(tc) {
+                return tc.items.map(function(item) { return item.str; }).join(' ');
+              });
+            }).then(function(text) {
+              fullText += text + '\n\n';
+              var done = pagePromises.length;
+              status.textContent = done + ' / ' + totalPages + ' صفحات';
+            }));
+          }
+          return Promise.all(pagePromises).then(function() {
+            ta.value = fullText;
+            textbookContent = fullText;
+            status.textContent = 'تم تحميل ' + totalPages + ' صفحة';
+          });
+        }).catch(function(err) {
+          status.textContent = 'خطأ في قراءة PDF: ' + err.message;
+        });
+      };
+      reader.readAsArrayBuffer(file);
+    };
+
+    window.generateFromTextbook = function() {
+      var txt = document.getElementById('textbookText').value.trim();
+      if (!txt) {
+        document.getElementById('textbookStatus').textContent = 'الرجاء رفع الكتاب أولاً';
+        return;
+      }
+      textbookContent = txt;
+      // Try to find the current lesson in the textbook text
+      var lesson = document.getElementById('selLessonTitle').value;
+      var lessonSection = '';
+      if (lesson && lesson !== '—') {
+        var idx = txt.indexOf(lesson);
+        if (idx >= 0) {
+          lessonSection = txt.substring(idx, idx + 2000);
+        }
+      }
+      if (!lessonSection) lessonSection = txt.substring(0, 2000);
+      document.getElementById('textbookStatus').textContent = 'تم تجهيز المحتوى للتوليد';
+      generateAIContent();
+    };
+
+    window.generateAIContent = function() {
+      try {
+        console.log('AI Generate clicked');
+        const field = document.getElementById('selField').value;
+        const grade = document.getElementById('selGrade').value;
+        const lesson = document.getElementById('selLessonTitle').value;
+        console.log('Field:', field, 'Lesson:', lesson);
+
+        if (!lesson || lesson === '—') {
+          document.querySelector('.plan-preview').style.boxShadow = '0 0 0 3px rgba(238,155,0,0.4)';
+          setTimeout(() => { document.querySelector('.plan-preview').style.boxShadow = ''; }, 1500);
+          return;
+        }
+
+        // Find lesson data
+        const fieldData = AI_CURRICULUM[field];
+        console.log('fieldData found:', !!fieldData);
+        let lessonData = fieldData ? fieldData[lesson] : null;
+        console.log('lessonData found:', !!lessonData);
+        const defaults = FIELD_DEFAULTS[field];
+        console.log('defaults found:', !!defaults);
+
+        // Generate outcomes
+        var outcomesText = '';
+        if (lessonData && lessonData.outcomes) {
+          outcomesText = lessonData.outcomes;
+        } else {
+          outcomesText = 'يتعلم الطالب موضوع "' + lesson + '" وفق المنهج المعتمد\nيفسر الطالب المفاهيم المرتبطة بالدرس\nيطبق الطالب ما تعلمه في سياقات حياتية';
+        }
+        document.getElementById('selOutcomes').value = outcomesText;
+        document.getElementById('previewOutcomes').textContent = outcomesText;
+
+      // Set values (multi-select)
+      const valueIndices = lessonData ? lessonData.values : (defaults ? defaults.values : [0]);
+      selectedValues = [...valueIndices];
+      renderValueTags();
+      document.querySelectorAll('#valueDropdown input[type="checkbox"]').forEach(cb => {
+        cb.checked = selectedValues.includes(parseInt(cb.value));
+      });
+
+      // Set competencies (multi-select)
+      const compIndices = lessonData ? lessonData.competencies : (defaults ? defaults.competencies : [0]);
+      selectedCompetencies = [...compIndices];
+      renderCompTags();
+      document.querySelectorAll('#competencyDropdown input[type="checkbox"]').forEach(cb => {
+        cb.checked = selectedCompetencies.includes(parseInt(cb.value));
+      });
+
+      // Set terms
+      if (lessonData && lessonData.terms) {
+        document.getElementById('selTerms').value = lessonData.terms;
+      } else if (defaults) {
+        document.getElementById('selTerms').value = defaults.terms;
+      }
+
+      // Set strategies (multi-select)
+      const stratIndices = lessonData ? lessonData.strategies : (defaults ? defaults.strategies : [0]);
+      selectedStrategies = [...stratIndices];
+      renderStratTags();
+      document.querySelectorAll('#strategyDropdown input[type="checkbox"]').forEach(cb => {
+        cb.checked = selectedStrategies.includes(parseInt(cb.value));
+      });
+
+      // Set tools (multi-select)
+      const toolIndices = lessonData ? lessonData.tools : (defaults ? defaults.tools : [0]);
+      selectedTools = [...toolIndices];
+      renderToolTags();
+      document.querySelectorAll('#toolDropdown input[type="checkbox"]').forEach(cb => {
+        cb.checked = selectedTools.includes(parseInt(cb.value));
+      });
+
+      // Set main sources
+      if (lessonData && lessonData.mainSrc) {
+        const srcOptions = document.getElementById('selMainSources').options;
+        for (let i = 0; i < srcOptions.length; i++) {
+          if (srcOptions[i].value === lessonData.mainSrc) {
+            document.getElementById('selMainSources').selectedIndex = i;
+            break;
+          }
+        }
+      }
+
+      // Set sub sources
+      if (lessonData && lessonData.subSrc) {
+        document.getElementById('selSubSources').value = lessonData.subSrc;
+      } else {
+        document.getElementById('selSubSources').value = `مصادر متنوعة عن ${lesson}`;
+      }
+
+      // Generate تهيئة (preparation) text
+      var introOpts = [
+        'مراجعة الدرس السابق وربطه بالدرس الحالي "' + lesson + '"، ثم يتم عرض الأهداف.',
+        'يشاهد الطلاب فيديو يتحدث عن مضمون الدرس "' + lesson + '"، ثم يستنتج الطلاب عنوان الدرس من خلال الحوار والمناقشة، ثم يتم عرض الأهداف.',
+        'مناقشة تهيئة الكتاب المدرسي للدرس "' + lesson + '" تمهيدا لعرض أهداف الدرس.'
+      ];
+      currentIntro = introOpts[Math.floor(Math.random() * introOpts.length)];
+
+      // Set execution data with annotations and textbook enrichment
+      currentExecution = lessonData ? lessonData.execution : null;
+      if (!currentExecution && textbookContent) {
+        // Generate execution rows from textbook content
+        currentExecution = [
+          { objectives: 'يتعرف على مفاهيم ' + lesson, activities: '', assessment: '', time: '10د' },
+          { objectives: 'يحلل ويستنتج من محتوى ' + lesson, activities: '', assessment: '', time: '15د' },
+          { objectives: 'يطبق ما تعلمه في سياقات جديدة', activities: '', assessment: '', time: '10د' }
+        ];
+      }
+      if (currentExecution) {
+        // Determine lesson competencies and values for annotations
+        var lessonComps = lessonData ? lessonData.competencies : (defaults ? defaults.competencies : [1]);
+        var lessonVals = lessonData ? lessonData.values : (defaults ? defaults.values : [0]);
+        var compLabels = ['كفاية لغوية', 'كفاية تواصلية'];
+        var diffText = 'مراعاة الفروق الفردية من خلال أنشطة متدرجة المستوى';
+        var eduValues = ['الإخلاص', 'الصدق', 'الاحترام', 'التقدير', 'التعاون', 'الاجتهاد', 'المثابرة', 'الإيجابية'];
+        // Map fields to related subjects for التكامل with other subjects
+        var fieldSubjectMap = {
+          'المجال الأول: القرآن الكريم': 'اللغة العربية',
+          'المجال الثاني: الحديث النبوي الشريف': 'اللغة العربية',
+          'المجال الثالث: العقيدة الإسلامية': 'الدراسات الاجتماعية',
+          'المجال الرابع: الفقه الإسلامي': 'الدراسات الاجتماعية',
+          'المجال الخامس: السيرة النبوية والبحوث': 'مادة التاريخ',
+          'المجال السادس: الآداب والأخلاق الإسلامية': 'التربية الوطنية'
+        };
+        // Get other lessons in same field for التكامل within the subject
+        var fieldLessons = fieldData ? Object.keys(fieldData) : [];
+        var relatedSubject = fieldSubjectMap[field] || 'اللغة العربية';
+        // Find textbook excerpt for this lesson
+        var textbookExcerpt = '';
+        if (textbookContent) {
+          var tx = textbookContent;
+          var lessonIdx = tx.indexOf(lesson);
+          if (lessonIdx >= 0) {
+            textbookExcerpt = tx.substring(lessonIdx, Math.min(lessonIdx + 1500, tx.length));
+          } else if (tx.length > 500) {
+            textbookExcerpt = tx.substring(0, 1500);
+          }
+        }
+        currentExecution.forEach(function(row, idx) {
+          var valName = eduValues[idx % eduValues.length];
+          var compName = compLabels[idx % 2];
+          var integName;
+          if (idx % 2 === 0) {
+            var lIdx = fieldLessons.indexOf(lesson);
+            var oIdx = lIdx >= 0 ? ((lIdx + 1 + Math.floor(idx / 2)) % fieldLessons.length) : 0;
+            var otherLesson = fieldLessons.length > 1 ? fieldLessons[oIdx] : 'دروس أخرى من التربية الإسلامية';
+            integName = 'مع درس "' + otherLesson + '" من مادة التربية الإسلامية';
+          } else {
+            integName = 'مع مادة ' + relatedSubject;
+          }
+          // Enrich activities with textbook excerpt if available
+          if (textbookExcerpt && idx === 0) {
+            row.activities = 'من الكتاب المدرسي: ' + textbookExcerpt.substring(0, 300) + '\n' + row.activities;
+          }
+          row.activities += '\n\n' +
+            'الفروق الفردية: ' + diffText + '\n' +
+            'الكفاية: ' + compName + '\n' +
+            'القيمة التربوية الخاصة: ' + valName + '\n' +
+            'التكامل: ' + integName;
+        });
+      }
+      renderExecution();
+      // Update التهيئة content row in the execution table
+      var introTbl = document.getElementById('executionBody');
+      if (introTbl && introTbl.rows.length > 1) {
+        introTbl.rows[1].cells[0].textContent = currentIntro;
+      }
+
+      // Update preview with animation
+      updatePreview();
+
+      // Flash success feedback
+      const btn = document.querySelector('[onclick="generateAIContent()"]');
+      if (btn) {
+        btn.style.boxShadow = '0 0 0 3px rgba(10,147,150,0.5)';
+        setTimeout(() => { btn.style.boxShadow = ''; }, 1500);
+      }
+      } catch(e) { console.error('AI Generation Error:', e); }
+    };
+
+    function renderExecution() {
+      const table = document.getElementById('executionBody');
+      if (!table) return;
+      // Set التهيئة content in row 1
+      if (table.rows.length > 1) {
+        table.rows[1].cells[0].textContent = currentIntro || '';
+      }
+      // Remove all content rows (keep first 3 header rows)
+      while (table.rows.length > 3) {
+        table.deleteRow(3);
+      }
+      if (!currentExecution || currentExecution.length === 0) return;
+      currentExecution.forEach(function(row) {
+        var tr = table.insertRow();
+        var style1 = 'color:#000;border-left:1px solid #e5e7eb;';
+        var td1 = tr.insertCell();
+        td1.className = 'font-tajawal text-gray-700 px-3 py-2';
+        td1.style.cssText = style1 + 'white-space:pre-line;';
+        td1.textContent = row.objectives;
+
+        var td2 = tr.insertCell();
+        td2.className = 'font-tajawal text-gray-700 px-3 py-2';
+        td2.style.cssText = style1;
+        td2.innerHTML = row.activities.split('\n').join('<br>');
+
+        var td3 = tr.insertCell();
+        td3.className = 'font-tajawal text-gray-700 px-3 py-2';
+        td3.style.cssText = style1 + 'white-space:pre-line;';
+        td3.textContent = row.assessment;
+
+        var td4 = tr.insertCell();
+        td4.className = 'font-tajawal text-gray-700 px-3 py-2 text-center';
+        td4.style.cssText = 'color:#000;';
+        td4.textContent = row.time;
+      });
+
+      // الغلق الختامي row (always 5 minutes)
+      var trClose = table.insertRow();
+      trClose.className = 'border-b border-gray-200';
+      var closeLabel = trClose.insertCell();
+      closeLabel.colSpan = 3;
+      closeLabel.className = 'font-tajawal font-bold text-gray-500 px-3 py-2 text-center';
+      closeLabel.style.cssText = 'background-color:#F2F2F2;border-left:1px solid #e5e7eb;';
+      closeLabel.textContent = 'الغلق الختامي';
+      var closeTimeLabel = trClose.insertCell();
+      closeTimeLabel.className = 'font-tajawal font-bold text-gray-500 px-3 py-2 text-center';
+      closeTimeLabel.style.cssText = 'background-color:#F2F2F2;';
+      closeTimeLabel.textContent = 'الزمن';
+
+      var trCloseVal = table.insertRow();
+      trCloseVal.className = 'border-b border-gray-200';
+      var closeContent = trCloseVal.insertCell();
+      closeContent.colSpan = 3;
+      closeContent.className = 'font-tajawal text-gray-700 px-3 py-2';
+      closeContent.style.cssText = 'color:#000;border-left:1px solid #e5e7eb;';
+      closeContent.textContent = '';
+      var closeTime = trCloseVal.insertCell();
+      closeTime.className = 'font-tajawal text-gray-700 px-3 py-2 text-center';
+      closeTime.style.cssText = 'color:#000;';
+      closeTime.textContent = '5د';
+
+      // الواجب row
+      var trHW = table.insertRow();
+      var hwLabel = trHW.insertCell();
+      hwLabel.className = 'font-tajawal font-bold text-gray-500 px-3 py-2';
+      hwLabel.style.cssText = 'background-color:#F2F2F2;border-left:1px solid #e5e7eb;';
+      hwLabel.textContent = 'الواجب';
+      var hwContent = trHW.insertCell();
+      hwContent.colSpan = 3;
+      hwContent.className = 'font-tajawal text-gray-700 px-3 py-2';
+      hwContent.style.cssText = 'color:#000;';
+      hwContent.textContent = 'حل واجب بوابة قطر للتعليم qeducation';
+
+      renderProfStandards();
+      renderStrategiesTable();
+      renderSelfReflection();
+      renderChangesTable();
+      renderSignatureRow();
+    }
+
+    function renderProfStandards() {
+      var container = document.getElementById('profStandardsContainer');
+      if (!container) return;
+      var standards = [
+        'التخطيط لتطوير أداء وتحصيل الطلبة.',
+        'إشراك الطلبة في عملية التعلم وتطويرهم كمتعلمين.',
+        'توفير بيئة تعلم آمنة وداعمة ومثيرة للتحدي.',
+        'تقييم تعلم الطلاب واستخدام بيانات التقييم لتحسين تحصيلهم.',
+        'إظهار ممارسات مهنية عالية الجودة والمشاركة في التطوير المهني المستمر.',
+        'الحفاظ على الشراكة الفاعلة مع أولياء الأمور والمجتمع.'
+      ];
+      var html = '<hr style="border:none;border-top:2px solid #8A1538;margin:16px 0;">';
+      html += '<div style="display:flex;flex-direction:row;align-items:flex-start;background:#D9D9D9;border:1px solid #ccc;border-radius:8px 8px 0 0;padding:10px 12px;font-family:\'Tajawal\',sans-serif;">';
+      html += '<span style="font-weight:bold;font-size:14px;white-space:nowrap;margin-left:16px;margin-top:4px;">المعايير المهنية للمعلمين</span>';
+      html += '<div style="display:flex;flex-direction:column;gap:6px;flex:1;">';
+      for (var r = 0; r < 2; r++) {
+        html += '<div style="display:flex;flex-direction:row;gap:10px;flex-wrap:wrap;">';
+        for (var c = 0; c < 3; c++) {
+          var i = r * 3 + c;
+          if (i < standards.length) {
+            html += '<label style="display:flex;align-items:center;gap:3px;font-size:14px;cursor:pointer;white-space:nowrap;"><input type="checkbox" style="accent-color:#8A1538;width:14px;height:14px;cursor:pointer;"> ' + standards[i] + '</label>';
+          }
+        }
+        html += '</div>';
+      }
+      html += '</div></div>';
+      html += '<hr style="border:none;border-top:2px solid #8A1538;margin:16px 0;">';
+      container.innerHTML = html;
+    }
+
+    function renderStrategiesTable() {
+      var container = document.getElementById('strategiesTableContainer');
+      if (!container) return;
+      var items = [
+        ['التعليم المباشر', 'الحوار والمناقشة', 'النمذجة', 'مخطط (فين)', 'محطات التعلم'],
+        ['التعلم الذاتي', 'العصف الذهني', 'الألعاب التربوية', 'الخرائط الذهنية', 'سكامبر للتفكير الإبداعي'],
+        ['التعلم الثنائي', 'حل المشكلات', 'الأنشطة الصورية', 'المشاريع', 'القبعات الست'],
+        ['التعلم التعاوني', 'الاستكشاف والاستقصاء', 'تمثيل الأدوار', 'الأبحاث', 'الصفوف المقلوبة'],
+        ['إستراتيجيات أخرى', 'شاهد دون ناقش']
+      ];
+      var html = '<hr style="border:none;border-top:2px solid #8A1538;margin:16px 0;">';
+      html += '<div style="font-family:\'Tajawal\',sans-serif;font-weight:bold;font-size:14px;text-align:center;background:#D9D9D9;padding:8px;border:1px solid #ccc;border-radius:8px 8px 0 0;">إستراتيجيات التعلم المقترحة</div>';
+      html += '<table style="width:100%;border-collapse:collapse;border:1px solid #ccc;font-family:\'Tajawal\',sans-serif;font-size:14px;">';
+      for (var r = 0; r < items.length; r++) {
+        html += '<tr>';
+        for (var c = 0; c < 5; c++) {
+          if (c < items[r].length) {
+            html += '<td style="padding:5px 6px;border:1px solid #ccc;text-align:right;">☐ ' + items[r][c] + '</td>';
+          } else {
+            html += '<td style="padding:5px 6px;border:1px solid #ccc;"></td>';
+          }
+        }
+        html += '</tr>';
+      }
+      html += '</table>';
+      html += '<hr style="border:none;border-top:2px solid #8A1538;margin:16px 0;">';
+      container.innerHTML = html;
+    }
+
+    function renderSelfReflection() {
+      var container = document.getElementById('selfReflectionContainer');
+      if (!container) return;
+      var titles = ['الشعبة', 'اليوم', 'التاريخ', 'الحصة', 'التأمل الذاتي للمعلم'];
+      var widths = ['10%', '10%', '12%', '10%', '48%'];
+      var html = '<hr style="border:none;border-top:2px solid #8A1538;margin:16px 0;">';
+      html += '<table style="width:100%;border-collapse:collapse;border:1px solid #ccc;font-family:\'Tajawal\',sans-serif;font-size:14px;table-layout:fixed;">';
+      html += '<tr>';
+      for (var i = 0; i < titles.length; i++) {
+        html += '<td style="background-color:#D9D9D9;padding:5px 6px;border:1px solid #999;font-weight:bold;text-align:center;width:' + widths[i] + ';">' + titles[i] + '</td>';
+      }
+      html += '</tr>';
+      html += '<tr>';
+      for (var i = 0; i < titles.length; i++) {
+        var isLast = (i === titles.length - 1);
+        html += '<td style="padding:5px 6px;border:1px solid #999;height:' + (isLast ? '30px' : '20px') + ';"></td>';
+      }
+      html += '</tr>';
+      html += '<tr>';
+      for (var i = 0; i < titles.length; i++) {
+        var isLast = (i === titles.length - 1);
+        html += '<td style="padding:5px 6px;border:1px solid #999;height:' + (isLast ? '30px' : '20px') + ';"></td>';
+      }
+      html += '</tr>';
+      html += '</table>';
+      container.innerHTML = html;
+    }
+
+    function renderChangesTable() {
+      var container = document.getElementById('changesContainer');
+      if (!container) return;
+      var html = '<hr style="border:none;border-top:2px solid #8A1538;margin:16px 0;">';
+      html += '<table style="width:100%;border-collapse:collapse;border:1px solid #ccc;font-family:\'Tajawal\',sans-serif;font-size:14px;">';
+      html += '<tr><td style="background-color:#D9D9D9;padding:8px;border:1px solid #ccc;font-weight:bold;text-align:center;">تغيرات طرأت على الدرس بعد اعتماد المنسق ( إن وجدت )</td></tr>';
+      html += '<tr><td style="padding:8px;border:1px solid #ccc;height:60px;"></td></tr>';
+      html += '</table>';
+      container.innerHTML = html;
+    }
+
+    function renderSignatureRow() {
+      var container = document.getElementById('signatureContainer');
+      if (!container) return;
+      var html = '<table style="width:100%;border-collapse:collapse;border:1px solid #ccc;font-family:\'Tajawal\',sans-serif;font-size:14px;">';
+      html += '<tr>';
+      html += '<td style="background-color:#D9D9D9;padding:6px 8px;border:1px solid #ccc;font-weight:bold;text-align:center;width:20%;">توقيع المنسق بالاعتماد</td>';
+      html += '<td style="padding:6px 8px;border:1px solid #ccc;width:35%;height:30px;"></td>';
+      html += '<td style="background-color:#D9D9D9;padding:6px 8px;border:1px solid #ccc;font-weight:bold;text-align:center;width:15%;">اليوم والتاريخ</td>';
+      html += '<td style="padding:6px 8px;border:1px solid #ccc;width:30%;height:30px;"></td>';
+      html += '</tr>';
+      html += '</table>';
+      container.innerHTML = html;
+    }
+
+    function playBeep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.frequency.value = 880;
+        osc.type = 'sine';
+        gain.gain.setValueAtTime(0.3, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+        osc.start(ctx.currentTime);
+        osc.stop(ctx.currentTime + 0.3);
+      } catch(e) { /* silent fallback */ }
+    }
+
+    // ============================
+    // 17. NAME WHEEL
+    // ============================
+    const STUDENT_NAMES = ['أحمد', 'فاطمة', 'محمد', 'سارة', 'خالد', 'مريم', 'عمر', 'نورة', 'علي', 'هدى', 'يوسف', 'رقية'];
+
+    window.openWheelModal = function() {
+      document.getElementById('wheelModal').classList.add('open');
+      renderWheel();
+    };
+
+    function renderWheel() {
+      const svg = document.getElementById('wheelSvg');
+      const segments = STUDENT_NAMES.length;
+      const arc = 360 / segments;
+      let paths = '';
+      const colors = ['#8A1538','#005F73','#EE9B00','#0A9396','#6e112d','#003d4a','#b87700','#075e60','#f0f0f0'];
+      STUDENT_NAMES.forEach((name, i) => {
+        const startAngle = i * arc - 90;
+        const endAngle = (i + 1) * arc - 90;
+        const sr = (startAngle * Math.PI) / 180;
+        const er = (endAngle * Math.PI) / 180;
+        const cx = 100, cy = 100, r = 85;
+        const x1 = cx + r * Math.cos(sr), y1 = cy + r * Math.sin(sr);
+        const x2 = cx + r * Math.cos(er), y2 = cy + r * Math.sin(er);
+        const largeArc = arc > 180 ? 1 : 0;
+        const color = colors[i % colors.length];
+        const midAngle = ((startAngle + endAngle) / 2 * Math.PI) / 180;
+        const tx = cx + (r * 0.65) * Math.cos(midAngle), ty = cy + (r * 0.65) * Math.sin(midAngle);
+        paths += `<path d="M${cx},${cy} L${x1},${y1} A${r},${r} 0 ${largeArc} 1 ${x2},${y2} Z" fill="${color}" stroke="white" stroke-width="1.5"/>`;
+        paths += `<text x="${tx}" y="${ty}" fill="white" font-size="6" font-family="Tajawal" font-weight="bold" text-anchor="middle" dominant-baseline="central" transform="rotate(${(startAngle+endAngle)/2}, ${tx}, ${ty})">${name}</text>`;
+      });
+      svg.innerHTML = paths;
+    }
+
+    window.spinWheel = function() {
+      if (isWheelSpinning) return;
+      isWheelSpinning = true;
+      const svg = document.getElementById('wheelSvg');
+      const degrees = 1800 + Math.floor(Math.random() * 360);
+      svg.style.setProperty('--spin-degrees', degrees + 'deg');
+      svg.classList.add('spinning');
+      const winnerIdx = Math.floor(((degrees % 360) / 360) * STUDENT_NAMES.length) % STUDENT_NAMES.length;
+      setTimeout(() => {
+        svg.classList.remove('spinning');
+        isWheelSpinning = false;
+        document.getElementById('wheelResult').textContent = 'الطالب المختار: ' + STUDENT_NAMES[winnerIdx];
+        document.getElementById('wheelResult').classList.remove('hidden');
+        playBeep();
+      }, 2600);
+    };
+
+    window.closeWheelModal = function() {
+      document.getElementById('wheelModal').classList.remove('open');
+      document.getElementById('wheelResult').classList.add('hidden');
+      document.getElementById('wheelResult').textContent = '';
+    };
+
+    // ============================
+    // 18. QUICK QUESTION
+    // ============================
+    window.openQuestionModal = function() {
+      document.getElementById('questionModal').classList.add('open');
+    };
+
+    window.submitQuestion = function(selected) {
+      document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+      selected.classList.add('selected');
+      setTimeout(() => {
+        document.getElementById('questionModal').classList.remove('open');
+        document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+        playBeep();
+      }, 600);
+    };
+
+    window.closeQuestionModal = function() {
+      document.getElementById('questionModal').classList.remove('open');
+      document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+    };
+
+    // ============================
+    // 19. BOARD MODE
+    // ============================
+    window.toggleBoardMode = function() {
+      isBoardMode = !isBoardMode;
+      document.body.classList.toggle('board-mode', isBoardMode);
+      const btn = document.querySelector('.board-btn');
+      if (isBoardMode) {
+        btn.innerHTML = '<i class="fas fa-compress text-sm"></i><span>خروج</span>';
+        btn.style.background = 'rgba(238,155,0,0.15)';
+        btn.style.color = '#EE9B00';
+        if (!document.fullscreenElement) {
+          try { document.documentElement.requestFullscreen(); } catch(e) {}
+        }
+      } else {
+        btn.innerHTML = '<i class="fas fa-expand text-sm"></i><span>السبورة</span>';
+        btn.style.background = '';
+        btn.style.color = '';
+        if (document.fullscreenElement) {
+          try { document.exitFullscreen(); } catch(e) {}
+        }
+      }
+    };
+
+    // ============================
+    // 20. SLIDE UPLOAD
+    // ============================
+    window.handleSlideUpload = function(files) {
+      if (!files || files.length === 0) return;
+      const file = files[0];
+      if (file.type === 'application/pdf') {
+        activeSlideFile = file;
+        const zone = document.getElementById('slideUploadZone');
+        zone.innerHTML = '<div class="flex items-center gap-2 justify-center text-green-600"><i class="fas fa-check-circle"></i><span class="font-tajawal text-xs">' + file.name + '</span></div>';
+        zone.style.borderColor = '#22c55e';
+        // PDF.js rendering would go here in production
+        playBeep();
+      } else {
+        // For PPTX, show demo slides (real conversion needs server-side)
+        const zone = document.getElementById('slideUploadZone');
+        zone.innerHTML = '<div class="flex items-center gap-2 justify-center text-[#EE9B00]"><i class="fas fa-info-circle"></i><span class="font-tajawal text-xs">تم الرفع — عرض الشرائح التجريبية</span></div>';
+        zone.style.borderColor = '#EE9B00';
+        playBeep();
+      }
+    };
+
+    // ============================
+    // 21. UTILITY: Arabic numerals
+    // ============================
+    const ARABIC_NUMS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+    function toArabicNum(n) {
+      return n.toString().split('').map(d => ARABIC_NUMS[parseInt(d)]).join('');
+    }
+
+    // ============================
+    // 22. INIT TEACHING MODE
+    // ============================
+    function initTeachingMode() {
+      renderSlide(1);
+      renderPhaseTimeline();
+      updateTeachTimerDisplay();
+      startTeachTimer();
+
+      // Simulate student count updates
+      setInterval(() => {
+        const el = document.getElementById('teachActiveStudents');
+        const c = parseInt(el.textContent) || 8;
+        const d = Math.random() > 0.6 ? 1 : -1;
+        el.textContent = Math.max(3, Math.min(12, c + d));
+      }, 6000);
+
+      setInterval(() => {
+        const el = document.getElementById('teachPointsAwarded');
+        const c = parseInt(el.textContent) || 15;
+        el.textContent = c + 1;
+      }, 15000);
+    }
+
+    // Init after DOM ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initTeachingMode);
+    } else {
+      initTeachingMode();
+    }
+
+    // ============================
+    // 23. WHEEL & QUESTION MODAL HTML (injected)
+    // ============================
+    function injectModals() {
+      const div = document.createElement('div');
+
+      // Wheel modal
+      div.innerHTML = `
+        <div id="wheelModal" class="modal-overlay" onclick="if(event.target===this)closeWheelModal()">
+          <div class="modal-box text-center">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-tajawal font-bold text-gray-700">عجلة الأسماء</h3>
+              <button onclick="closeWheelModal()" class="text-gray-400 hover:text-gray-600"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="wheel-container">
+              <div class="wheel-pointer"></div>
+              <svg id="wheelSvg" class="wheel-svg" viewBox="0 0 200 200"></svg>
+            </div>
+            <div id="wheelResult" class="hidden mt-3 font-tajawal font-bold text-[#8A1538]"></div>
+            <div class="flex gap-2 justify-center mt-3">
+              <button onclick="spinWheel()" class="bg-gradient-to-l from-[#8A1538] to-[#005F73] text-white font-tajawal font-bold px-5 py-2 rounded-xl text-sm hover:shadow-lg transition-all active:scale-95 ${isWheelSpinning ? 'opacity-50' : ''}">
+                <i class="fas fa-spinner ml-1"></i>دوران
+              </button>
+              <button onclick="closeWheelModal()" class="bg-gray-100 text-gray-500 font-tajawal px-4 py-2 rounded-xl text-sm hover:bg-gray-200 transition-all">إغلاق</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Question modal
+      div.innerHTML += `
+        <div id="questionModal" class="modal-overlay" onclick="if(event.target===this)closeQuestionModal()">
+          <div class="modal-box">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-tajawal font-bold text-gray-700">سؤال سريع</h3>
+              <button onclick="closeQuestionModal()" class="text-gray-400 hover:text-gray-600"><i class="fas fa-times"></i></button>
+            </div>
+            <p class="font-tajawal text-gray-600 text-sm mb-4">أي مما يلي يُعبر عن مفهوم "البر" في الإسلام؟</p>
+            <div class="space-y-2">
+              <button onclick="submitQuestion(this)" class="option-btn w-full text-right border border-gray-200 rounded-xl px-4 py-2.5 font-tajawal text-gray-700 text-sm bg-gray-50 hover:bg-gray-100">١. فعل المحرمات واجتناب الواجبات</button>
+              <button onclick="submitQuestion(this)" class="option-btn w-full text-right border border-gray-200 rounded-xl px-4 py-2.5 font-tajawal text-gray-700 text-sm bg-gray-50 hover:bg-gray-100">٢. الإيمان والعمل الصالح وحسن الخلق</button>
+              <button onclick="submitQuestion(this)" class="option-btn w-full text-right border border-gray-200 rounded-xl px-4 py-2.5 font-tajawal text-gray-700 text-sm bg-gray-50 hover:bg-gray-100">٣. الإسراف في الملذات والترف</button>
+              <button onclick="submitQuestion(this)" class="option-btn w-full text-right border border-gray-200 rounded-xl px-4 py-2.5 font-tajawal text-gray-700 text-sm bg-gray-50 hover:bg-gray-100">٤. الانشغال بالدنيا عن الآخرة</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.body.appendChild(div);
+
+      // Re-initialize wheel SVG after injection
+      renderWheel();
+    }
+
+    injectModals();
+
+    console.log('Islamic Teacher OS (Qatar) — MVP loaded successfully.');
+  </script>
+</body>
+</html>
